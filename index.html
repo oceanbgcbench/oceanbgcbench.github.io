@@ -5,567 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ocean BGC Models Benchmark</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
+        /* Look shared with the BioGeoSea indicator site: paper background, Fraunces + Inter, ocean palette. */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg-main: #04111d;
-            --bg-surface: rgba(8, 28, 44, 0.88);
-            --bg-surface-strong: #0a2136;
-            --bg-night: #02070f;
-            --bg-soft: rgba(15, 44, 64, 0.72);
-            --border: rgba(123, 193, 215, 0.16);
-            --border-light: rgba(255, 255, 255, 0.06);
-            --text-dark: #f3fbff;
-            --text-main: #c8d9e8;
-            --text-muted: #88a8bc;
-            --text-light: #5c7796;
-            --accent: #3bd0cd;
-            --accent-hover: #8afff5;
-            --accent-warm: #f1bb63;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --heading-font: 'Space Grotesk', 'Inter', sans-serif;
-            --radius: 22px;
-            --transition: 0.24s ease;
-            --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.22);
-            --shadow-strong: 0 34px 90px rgba(0, 0, 0, 0.34);
+            --paper: #f6f4ef; --card: #ffffff; --ink: #0d1b2a; --ink-2: #26394b; --muted: #5c6b78;
+            --border: #e2ddd2; --border-2: #d4cec1; --accent: #0b5d73; --accent-2: #0e7c86; --accent-soft: #e3f0f1;
+            --gold: #e6b54a;
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --heading-font: 'Fraunces', Georgia, serif;
+            --card-shadow: 0 1px 2px rgba(13,27,42,0.04), 0 8px 24px rgba(13,27,42,0.06);
+            --card-shadow-hover: 0 2px 4px rgba(13,27,42,0.06), 0 16px 40px rgba(13,27,42,0.10);
+            --transition: 0.2s ease;
         }
         html { scroll-behavior: smooth; }
-        body {
-            font-family: var(--font);
-            background:
-                radial-gradient(circle at 14% 10%, rgba(59, 208, 205, 0.16), transparent 28%),
-                radial-gradient(circle at 88% 12%, rgba(241, 187, 99, 0.12), transparent 22%),
-                radial-gradient(circle at 50% 0%, rgba(75, 126, 255, 0.08), transparent 30%),
-                linear-gradient(180deg, #061624 0%, var(--bg-main) 38%, #02070f 100%);
-            color: var(--text-main);
-            line-height: 1.55;
-            font-size: 14px;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            position: relative;
-        }
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            width: 380px;
-            height: 380px;
-            border-radius: 50%;
-            pointer-events: none;
-            filter: blur(80px);
-            opacity: 0.34;
-            z-index: 0;
-        }
-        body::before {
-            top: -140px;
-            right: -80px;
-            background: rgba(54, 170, 214, 0.22);
-        }
-        body::after {
-            left: -120px;
-            bottom: -160px;
-            background: rgba(27, 93, 118, 0.18);
-        }
-        .header {
-            position: relative;
-            overflow: hidden;
-            background:
-                linear-gradient(135deg, rgba(3, 15, 27, 0.98) 0%, rgba(8, 33, 53, 0.96) 52%, rgba(10, 53, 77, 0.94) 100%);
-            border-bottom: 1px solid var(--border);
-        }
-        .header::before {
-            content: "";
-            position: absolute;
-            inset: auto -8% -40% 46%;
-            height: 420px;
-            background: radial-gradient(circle, rgba(241, 187, 99, 0.20) 0%, rgba(241, 187, 99, 0.08) 32%, transparent 65%);
-            transform: rotate(-10deg);
-            pointer-events: none;
-        }
-        .header::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(125deg, rgba(255, 255, 255, 0.08), transparent 42%),
-                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 18px);
-            mix-blend-mode: screen;
-            pointer-events: none;
-        }
-        .header-inner,
-        .tagline-banner,
-        .quick-links,
-        .container,
-        .footer {
-            max-width: 1440px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-        .header-inner {
-            padding: 3.25rem 1.5rem 1.5rem;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0;
-            align-items: stretch;
-        }
-        .hero-copy {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .eyebrow,
-        .hero-panel-kicker,
-        .overview-kicker {
-            margin: 0 0 0.8rem;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(198, 230, 245, 0.82);
-        }
-        .logo {
-            font-family: var(--heading-font);
-            font-size: clamp(2.6rem, 5vw, 4.5rem);
-            line-height: 0.96;
-            font-weight: 700;
-            color: var(--text-dark);
-            text-decoration: none;
-            letter-spacing: -0.04em;
-            max-width: 11ch;
-        }
-        .hero-lead {
-            margin-top: 1.1rem;
-            max-width: 62ch;
-            font-size: 1.02rem;
-            color: rgba(220, 236, 247, 0.84);
-        }
-        .hero-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1.4rem;
-        }
-        .hero-badges span,
-        .quick-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-        .hero-badges span {
-            padding: 0.55rem 0.95rem;
-            color: var(--text-dark);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(12px);
-        }
-        .hero-panel {
-            padding: 1.55rem;
-            border-radius: 28px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: var(--shadow-strong);
-            backdrop-filter: blur(14px);
-            display: grid;
-            gap: 1rem;
-        }
-        .hero-panel-kicker {
-            color: rgba(230, 245, 255, 0.7);
-            margin-bottom: 0.1rem;
-        }
-        .hero-stat {
-            padding: 0.9rem 1rem;
-            border-radius: 18px;
-            background: rgba(2, 9, 18, 0.24);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .hero-stat strong {
-            display: block;
-            margin-bottom: 0.25rem;
-            font-family: var(--heading-font);
-            font-size: 1.05rem;
-            color: var(--text-dark);
-            letter-spacing: -0.02em;
-        }
-        .hero-stat span {
-            display: block;
-            color: rgba(220, 236, 247, 0.72);
-            font-size: 0.86rem;
-        }
-        .tagline-banner {
-            display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
-            gap: 1rem;
-            padding: 0 1.5rem 1.1rem;
-            background: transparent;
-            border-bottom: none;
-        }
-        .tagline-banner p,
-        .tagline-note {
-            padding: 1rem 1.15rem;
-            border-radius: 20px;
-            background: rgba(8, 26, 40, 0.58);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-soft);
-            backdrop-filter: blur(10px);
-        }
-        .tagline-banner p {
-            font-size: 0.98rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-            margin: 0;
-        }
-        .tagline-banner strong { color: var(--accent); }
-        .tagline-banner a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-weight: 600;
-            border-bottom: 1px dotted var(--accent);
-            transition: color var(--transition);
-        }
-        .tagline-banner a:hover { color: var(--accent); }
-        .tagline-note {
-            display: grid;
-            gap: 0.35rem;
-            align-content: center;
-        }
-        .tagline-note strong {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent-warm);
-        }
-        .tagline-note span {
-            color: var(--text-main);
-            font-size: 0.9rem;
-        }
-        .quick-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            padding: 0 1.5rem 2.25rem;
-        }
-        .quick-links a {
-            padding: 0.62rem 0.95rem;
-            color: var(--text-dark);
-            background: rgba(4, 16, 28, 0.34);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            transition: transform var(--transition), background var(--transition), border-color var(--transition);
-        }
-        .quick-links a:hover {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-        .container {
-            padding: 0 1.5rem 3rem;
-            position: relative;
-            z-index: 1;
-        }
-        .overview-card {
-            margin-top: -1rem;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border-radius: 28px;
-            background: linear-gradient(180deg, rgba(9, 29, 45, 0.92), rgba(7, 21, 34, 0.88));
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-strong);
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
-            gap: 1.25rem;
-        }
-        .overview-card h2 {
-            margin: 0;
-            font-family: var(--heading-font);
-            font-size: clamp(1.6rem, 2vw, 2.35rem);
-            line-height: 1.03;
-            letter-spacing: -0.03em;
-            color: var(--text-dark);
-            max-width: 18ch;
-        }
-        .overview-card p {
-            margin-top: 0.9rem;
-            max-width: 62ch;
-            color: var(--text-muted);
-            font-size: 0.96rem;
-        }
-        .overview-list {
-            display: grid;
-            gap: 0.85rem;
-        }
-        .overview-item {
-            padding: 1rem 1.05rem;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .overview-item strong {
-            display: block;
-            margin-bottom: 0.28rem;
-            color: var(--text-dark);
-            font-size: 0.9rem;
-        }
-        .overview-item span {
-            display: block;
-            color: var(--text-muted);
-            font-size: 0.84rem;
-        }
-        .section-title {
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin: 2.5rem 0 1rem;
-            padding: 1rem 1.15rem;
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            background: linear-gradient(180deg, rgba(11, 34, 50, 0.92), rgba(6, 20, 31, 0.88));
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-soft);
-            position: relative;
-        }
-        .section-title::before {
-            content: "Dataset";
-            font-family: var(--font);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-right: 0.2rem;
-        }
-        .section-title a {
-            font-family: var(--font);
-            font-size: 0.76rem;
-            background: rgba(255,255,255,0.05);
-            color: var(--text-main);
-            padding: 0.3rem 0.65rem;
-            border-radius: 20px;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border: 1px solid var(--border);
-            transition: all var(--transition);
-        }
-        .section-title a:hover {
-            background: rgba(59, 208, 205, 0.12);
-            color: var(--accent);
-            border-color: rgba(59, 208, 205, 0.3);
-        }
-        .layer-title {
-            font-family: var(--heading-font);
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--accent);
-            margin: 1.65rem 0 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .layer-title::before {
-            content: "";
-            width: 12px;
-            height: 12px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
-            box-shadow: 0 0 16px rgba(59, 208, 205, 0.32);
-        }
-        .layer-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(59, 208, 205, 0.22), transparent 90%);
-        }
-        .tables-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 1.35rem;
-        }
-        .table-card {
-            background: linear-gradient(180deg, rgba(11, 33, 49, 0.96), rgba(7, 22, 34, 0.96));
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-            overflow: hidden;
-            position: relative;
-            box-shadow: var(--shadow-soft);
-        }
-        .best-model-card {
-            border-color: rgba(59, 208, 205, 0.4);
-            box-shadow: 0 0 8px rgba(26, 192, 198, 0.15), var(--shadow-soft);
-        }
-        .table-card::before {
-            content: "";
-            position: absolute;
-            inset: 0 0 auto 0;
-            height: 3px;
-            background: linear-gradient(90deg, rgba(59, 208, 205, 0.95), rgba(130, 255, 246, 0.55), rgba(241, 187, 99, 0.75));
-            opacity: 0.9;
-        }
-        .table-card:hover {
-            border-color: rgba(136, 255, 245, 0.28);
-            box-shadow: 0 22px 48px rgba(0,0,0,0.36), 0 0 18px rgba(59, 208, 205, 0.08);
-            transform: translateY(-4px);
-        }
-        .table-card-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-dark);
-            letter-spacing: 0.05em;
-            padding: 1.05rem 1.2rem 1rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: flex-start;
-            gap: 0.7rem;
-            align-items: center;
-            background: rgba(255,255,255,0.02);
-        }
-        .table-card-title-label {
-            min-width: 0;
-        }
-        .best-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            border: 1px solid rgba(59, 208, 205, 0.28);
-            background: rgba(59, 208, 205, 0.10);
-            color: var(--accent-hover);
-            font-size: 0.64rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            white-space: nowrap;
-        }
-        .table-card-title::after {
-            content: "\2197";
-            color: var(--accent-warm);
-            font-weight: 400;
-            font-size: 1.1rem;
-            margin-left: auto;
-            transition: color var(--transition), transform var(--transition);
-        }
-        .table-card:hover .table-card-title::after {
-            color: var(--accent-hover);
-            transform: translate(2px, -2px);
-        }
-        .table-container {
-            flex-grow: 1;
-            overflow-x: auto;
-            scrollbar-width: thin;
-            scrollbar-color: var(--text-light) transparent;
-        }
-        .table-container::-webkit-scrollbar { height: 4px; background: transparent; }
-        .table-container::-webkit-scrollbar-track { background: transparent; }
-        .table-container::-webkit-scrollbar-thumb { background: var(--text-light); border-radius: 2px; }
-        
-        table { width: 100%; border-collapse: collapse; }
-        th { padding: 0.78rem 1.2rem; text-align: right; font-size: 0.64rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border-light); background: rgba(255, 255, 255, 0.02); }
-        th:first-child, th:nth-child(2) { text-align: left; }
-        td { padding: 0.82rem 1.2rem; text-align: right; font-size: 0.9rem; color: var(--text-main); border-bottom: 1px solid var(--border-light); }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: rgba(255,255,255,0.025); }
-        td.var-name { text-align: left; font-weight: 600; color: var(--text-dark); width: 30%; }
-        td:nth-child(2) { text-align: left; color: var(--text-muted); font-size: 0.7rem; }
-        .table-card td[style] { background: transparent !important; color: var(--text-main) !important; }
-        .table-card td b { display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; color: var(--accent); background: rgba(26, 192, 198, 0.1); padding: 0.2rem 0.6rem; border-radius: 20px; border: 1px solid rgba(26, 192, 198, 0.25); letter-spacing: 0.02em; }
-        .best-model-header {
-            color: var(--text-dark);
-            background: rgba(59, 208, 205, 0.10);
-        }
+        body { font-family: var(--font); background: var(--paper); color: var(--ink); line-height: 1.55; font-size: 14px;
+               min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+        a:hover { color: var(--accent-2); }
+        .header-inner, .tagline-banner, .quick-links, .container, .footer-inner { max-width: 1440px; margin: 0 auto; }
+        /* hero */
+        .header { position: relative; overflow: hidden; margin: 1.4rem 1.5rem 0; border-radius: 22px; color: #eef7f8;
+                  background: radial-gradient(1100px 380px at 88% -10%, rgba(14,124,134,0.55), transparent 60%),
+                              linear-gradient(135deg, #082636 0%, #0b4a5e 55%, #0e7c86 100%);
+                  box-shadow: 0 24px 60px rgba(8,38,54,0.22); }
+        .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 70px; pointer-events: none;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0 40 C 240 80 480 0 720 30 C 960 60 1200 20 1440 45 L1440 80 L0 80 Z' fill='%23ffffff' fill-opacity='0.10'/><path d='M0 55 C 300 25 600 75 900 50 C 1100 35 1300 60 1440 52 L1440 80 L0 80 Z' fill='%23ffffff' fill-opacity='0.08'/></svg>") bottom/100% 100% no-repeat; }
+        .header-inner { position: relative; z-index: 1; padding: 2.6rem 2.4rem 1.2rem; }
+        .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; color: #9fd6dc; margin-bottom: 0.7rem; }
+        .logo { display: block; font-family: var(--heading-font); font-size: clamp(2.3rem, 4.4vw, 3.8rem); line-height: 1.04; font-weight: 650;
+                color: #fff; text-decoration: none; max-width: 16ch; margin-bottom: 0.9rem; }
+        .logo:hover { color: #fff; }
+        .hero-lead { font-size: 1.04rem; color: rgba(238,247,248,0.88); max-width: 48rem; margin-bottom: 1.1rem; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .hero-badges span { display: inline-flex; align-items: center; padding: 0.32rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+                            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); color: #f2fafb; }
+        .tagline-banner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 0.6rem 2.4rem 1.4rem; }
+        .tagline-banner p { color: rgba(238,247,248,0.86); font-size: 0.92rem; }
+        .tagline-banner p a, .tagline-banner strong { color: #fff; }
+        .new-tag { display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--gold); color: #20180a; vertical-align: 1px; }
+        .tagline-note { display: grid; gap: 0.2rem; align-content: center; padding: 0.7rem 1rem; border-radius: 14px;
+                        background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); }
+        .tagline-note strong { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+        .tagline-note span { font-size: 0.86rem; color: rgba(238,247,248,0.86); }
+        .quick-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0 2.4rem 3.2rem; }
+        .quick-links a { display: inline-flex; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none;
+                         color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); transition: background var(--transition), transform var(--transition); }
+        .quick-links a:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); color: #fff; }
+        /* sections */
+        .container { padding: 1.2rem 1.5rem 2.5rem; }
+        .section-title { font-family: var(--heading-font); font-size: 1.75rem; font-weight: 600; color: var(--ink); margin: 2.6rem 0 0.9rem;
+                         padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; scroll-margin-top: 1rem; }
+        .section-title a { font-family: var(--font); font-size: 0.74rem; font-weight: 600; text-decoration: none; padding: 0.2rem 0.6rem;
+                           border-radius: 999px; border: 1px solid var(--border-2); color: var(--accent); background: var(--card); }
+        .section-title a:hover { border-color: var(--accent-2); }
+        .section-note { background: var(--accent-soft); border-left: 4px solid var(--accent-2); padding: 0.85rem 1.1rem; font-size: 0.9rem;
+                        line-height: 1.55; color: var(--ink-2); border-radius: 0 12px 12px 0; max-width: 76rem; margin: 0 0 1.2rem; }
+        .layer-title { font-family: var(--heading-font); font-size: 1.25rem; font-weight: 600; color: var(--ink-2); margin: 1.6rem 0 0.8rem; scroll-margin-top: 1rem; }
+        .tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 14px; margin-bottom: 1.2rem; }
+        .table-card { background: var(--card); border-radius: 14px; border: 1px solid var(--border) !important; box-shadow: var(--card-shadow) !important;
+                      overflow: hidden; cursor: pointer; transition: box-shadow var(--transition), transform var(--transition); }
+        .table-card:hover { box-shadow: var(--card-shadow-hover) !important; transform: translateY(-2px); }
+        .best-model-card { border-color: rgba(14,124,134,0.45) !important; }
+        .table-card-title { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.6rem 0.85rem;
+                            background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; }
+        .table-card-title-label { min-width: 0; }
+        .best-badge { display: inline-flex; align-items: center; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.64rem; font-weight: 700;
+                      letter-spacing: 0.06em; background: var(--gold); color: #20180a; white-space: nowrap; }
+        .table-container { overflow-x: auto; scrollbar-width: thin; }
+        table { border-collapse: collapse; width: 100%; min-width: max-content; }
+        th { background: var(--accent-soft); color: var(--accent); padding: 5px 7px; text-align: center; font-size: 10.5px; font-weight: 700; }
+        th.best-model-header { background: #cfe6e8; color: var(--ink); }
+        td { padding: 4px 7px; text-align: center; border-bottom: 1px solid #f0ede6; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+        td.var-name { text-align: left; font-weight: 600; background: #faf9f6; white-space: nowrap; color: var(--ink-2); }
+        .na { background: #eeebe4; color: #9a9488; }
         tr.index-row { display: none; }
-        .na { color: var(--text-light) !important; font-style: italic; }
-        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 8, 18, 0.84); backdrop-filter: blur(8px); z-index: 999; opacity: 0; transition: opacity 0.3s ease; }
-        .overlay.active { display: block; opacity: 1; }
-        .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%); z-index: 1001; background: linear-gradient(180deg, rgba(10, 33, 52, 0.98), rgba(5, 16, 28, 0.98)); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 30px 70px rgba(0,0,0,0.62), 0 0 0 1px rgba(59, 208, 205, 0.08); width: 95vw; max-width: 1400px; max-height: 90vh; overflow: hidden; flex-direction: column; opacity: 0; transition: all 0.3s ease; }
-        .modal.active { display: flex; transform: translate(-50%, -50%); opacity: 1; }
-        .modal-header { background: rgba(2, 10, 18, 0.92); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-        .modal-header h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--text-dark); }
-        .modal-close { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-muted); font-family: var(--font); line-height: 1; transition: color var(--transition), transform var(--transition); }
-        .modal-close:hover { color: var(--accent); }
-        .modal-close:hover { transform: scale(1.05); }
-        .tab-bar { display: flex; overflow-x: auto; scrollbar-width: none; background: rgba(5, 19, 31, 0.9); border-bottom: 1px solid var(--border); padding: 0 1.5rem; flex-shrink: 0; z-index: 10; position: relative; min-height: 48px; align-items: stretch; }
+        /* modal */
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(8,24,34,0.55); backdrop-filter: blur(3px); z-index: 999; }
+        .overlay.active { display: block; }
+        .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1001; background: var(--card);
+                 border-radius: 18px; box-shadow: 0 30px 80px rgba(8,24,34,0.35); width: 92vw; max-width: 1400px; max-height: 88vh;
+                 flex-direction: column; overflow: hidden; }
+        .modal.active { display: flex; }
+        .modal-header { background: linear-gradient(135deg, #082636, #0b5d73); color: #fff; padding: 0.9rem 1.4rem; display: flex;
+                        justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .modal-header h3 { font-family: var(--heading-font); font-weight: 600; font-size: 1.15rem; }
+        .modal-close { cursor: pointer; font-size: 1.5rem; line-height: 1; color: #fff; background: none; border: none; }
+        .tab-bar { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; background: #faf9f6; border-bottom: 1px solid var(--border);
+                   padding: 0.4rem 1.2rem 0; flex-shrink: 0; min-height: 44px; align-items: flex-end; }
         .tab-bar:empty { display: none; }
-        .tab-bar::-webkit-scrollbar { display: none; }
-        .tab-btn { padding: 0.78rem 1.2rem; cursor: pointer; border: none; background: transparent; font-size: 0.74rem; font-weight: 700; color: var(--text-main); border-bottom: 2px solid transparent; transition: all var(--transition); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
-        .tab-btn:hover { color: var(--text-dark); }
+        .tab-btn { padding: 0.5rem 1rem; cursor: pointer; border: none; background: transparent; font-family: var(--font); font-size: 0.8rem;
+                   font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+        .tab-btn:hover { color: var(--ink); }
         .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-        .modal-body { overflow-y: auto; padding: 1.5rem; background: linear-gradient(180deg, #04111d, #02070f); flex-grow: 1; }
-        .modal-body::-webkit-scrollbar { width: 8px; }
-        .modal-body::-webkit-scrollbar-track { background: var(--bg-main); }
-        .modal-body::-webkit-scrollbar-thumb { background: var(--text-light); border-radius: 4px; }
-        .modal-body::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+        .modal-body { overflow-y: auto; padding: 1.3rem 1.5rem; flex-grow: 1; background: var(--card); }
         .tab-content { display: none; }
-        .tab-content.active { display: block; animation: slideUp 0.3s ease; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .plot-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
-        .tab-content img { border-radius: 14px; box-shadow: 0 16px 32px rgba(0,0,0,0.4); background: #fff; border: 1px solid var(--border); }
-        .footer {
-            margin-top: 3rem;
-            padding: 0 1.5rem 2.4rem;
-            border-top: none;
-            text-align: center;
-        }
-        .footer-inner {
-            padding: 1.1rem 1.2rem;
-            border-radius: 20px;
-            background: linear-gradient(180deg, rgba(9, 29, 45, 0.88), rgba(4, 14, 24, 0.9));
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-soft);
-        }
-        .footer-title {
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.35rem;
-            font-size: 0.82rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .footer-copy {
-            color: var(--text-muted);
-            font-size: 0.78rem;
-        }
-        @media (max-width: 960px) {
-            .header-inner,
-            .tagline-banner,
-            .overview-card {
-                grid-template-columns: 1fr;
-            }
-            .overview-card {
-                margin-top: -0.5rem;
-            }
-        }
-        @media (max-width: 640px) {
-            .header-inner { padding: 2.6rem 1rem 1.2rem; }
-            .tagline-banner,
-            .quick-links,
-            .container,
-            .footer { padding-left: 1rem; padding-right: 1rem; }
-            .quick-links { padding-bottom: 1.6rem; }
-            .overview-card,
-            .section-title,
-            .table-card,
-            .hero-panel {
-                border-radius: 20px;
-            }
-            .section-title {
-                font-size: 1.15rem;
-            }
+        .tab-content.active { display: block; }
+        .plot-title { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+        .modal-body img { border-radius: 8px; }
+        /* footer */
+        .footer { border-top: 1px solid var(--border); margin-top: 1rem; }
+        .footer-inner { padding: 1.4rem 1.5rem 2.2rem; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between;
+                        color: var(--muted); font-size: 0.82rem; }
+        .footer-title { font-weight: 600; color: var(--ink-2); }
+        @media (max-width: 900px) {
+            .header { margin: 0.8rem; } .header-inner, .tagline-banner, .quick-links { padding-left: 1.2rem; padding-right: 1.2rem; }
+            .tagline-banner { grid-template-columns: 1fr; } .tables-grid { grid-template-columns: 1fr; } .container { padding: 1rem 0.8rem 2rem; }
         }
     </style>
 </head>
@@ -578,7 +124,7 @@
             <a class="logo" href="#">
                 Ocean BGC Models Benchmark
             </a>
-            <p class="hero-lead">FREEBIORYS and BIOMER4 benchmark against in-situ, climatological, and satellite observations.</p>
+            <p class="hero-lead">FREEBIORYS, BIOMER4 and BIORYS4 benchmarked against in-situ, climatological and satellite observations, with IBI36RYS in the Iberia–Biscay–Ireland region.</p>
             <div class="hero-badges">
                 <span>2008–2024</span>
             </div>
@@ -586,7 +132,7 @@
     </div>
     <div class="tagline-banner">
         <p>Performance Evaluation against In-situ and Satellite Observations (2008–2024).<br>
-        Models Evaluated: <strong><a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029" target="_blank">FREEBIORYS</a></strong> &middot; <strong><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_BGC_001_028/description" target="_blank">BIOMER4</a></strong></p>
+        Models Evaluated: <strong><a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029" target="_blank">FREEBIORYS</a></strong> &middot; <strong><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_BGC_001_028/description" target="_blank">BIOMER4</a></strong> &middot; <strong>BIORYS4</strong> <span class="new-tag">new</span> &middot; <strong><a href="https://data.marine.copernicus.eu/product/IBI_MULTIYEAR_BGC_005_003/description" target="_blank">IBI36RYS</a></strong> <span class="new-tag">new · IBI region</span></p>
         <div class="tagline-note">
             <strong>Tip</strong>
             <span>Click a scorecard to open maps, scatter plots, or time series.</span>
@@ -594,6 +140,7 @@
     </div>
     <nav class="quick-links" aria-label="Jump to benchmark sections">
         <a href="#bgc-argo">BGC-Argo</a>
+        <a href="#ibi">IBI region</a>
         <a href="#insitu-data">In-situ Data</a>
         <a href="#surface-co2">Surface CO₂</a>
         <a href="#surface-color">Ocean Color</a>
@@ -609,7 +156,8 @@
         <a href="https://data.marine.copernicus.eu/product/MULTIOBS_GLO_BGC_NUTRIENTS_CARBON_PROFILES_MYNRT_015_009" target="_blank">CMEMS 015_009</a>
     </div>
 
-    <div class="layer-title" id="bgc-productive">Productive Layer</div>
+    <p class="section-note"><b>BIORYS4</b> (global PISCES reanalysis with BGC data assimilation, GLORYS4V2 physics, eORCA025, monthly means 1993–2024) was added after the published run: it is colocated with the same Argo profiles and scored on the same joint sample as the other columns (its own 3×IQR outlier filter can remove a few profiles; N is shown per model). Sensor-nitrate (Nitrate) scores of FREEBIORYS come from a colocation file that duplicates the CANYON-B nitrate colocation and should be read with caution.</p>
+<div class="layer-title" id="bgc-productive">Productive Layer</div>
     <div class="tables-grid">
 <div class="table-card" data-varkey="chla" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/chla_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/chla_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/chla_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/chla_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/chla_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/chla_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">Chlorophyll a</div>
@@ -618,118 +166,139 @@
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(233,122,65);color:white;"><b>0.51</b></td>
 <td style="background:rgb(220,53,69);color:white;">0.20</td>
+<td style="background:rgb(232,116,65);color:white;">0.51</td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
-<td style="background:rgb(209,219,64);color:black;"><b>0.31</b></td>
+<td style="background:rgb(209,219,64);color:black;">0.31</td>
 <td style="background:rgb(218,222,63);color:black;">0.39</td>
+<td style="background:rgb(208,219,64);color:black;"><b>0.30</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
-<td style="background:rgb(159,203,70);color:black;">0.09</td>
-<td style="background:rgb(110,186,75);color:black;"><b>0.02</b></td>
+<td style="background:rgb(159,203,70);color:black;">0.087</td>
+<td style="background:rgb(110,186,75);color:black;"><b>0.024</b></td>
+<td style="background:rgb(144,198,71);color:black;">0.059</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(227,90,66);color:white;"><b>44.9</b></td>
+<td style="background:rgb(227,90,66);color:white;">44.9</td>
 <td style="background:rgb(220,53,69);color:white;">56.7</td>
+<td style="background:rgb(228,96,66);color:white;"><b>44.0</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(110,186,75);color:black;">51,098</td>
 <td style="background:rgb(110,186,75);color:black;">51,098</td>
+<td style="background:rgb(110,186,75);color:black;">51,097</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
 <td><b>0.28</b></td>
 <td>0.09</td>
+<td>0.28</td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="nitrate" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/nitrate_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_productive_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="nitrate" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/nitrate_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">Nitrate</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(111,186,75);color:black;"><b>0.94</b></td>
+<td style="background:rgb(111,186,75);color:black;">0.94</td>
 <td style="background:rgb(148,199,71);color:black;">0.88</td>
+<td style="background:rgb(97,182,77);color:black;"><b>0.96</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(247,195,61);color:black;"><b>2.69</b></td>
+<td style="background:rgb(247,195,61);color:black;">2.69</td>
 <td style="background:rgb(245,185,61);color:black;">3.47</td>
+<td style="background:rgb(249,204,60);color:black;"><b>2.14</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(244,231,60);color:black;">-0.76</td>
 <td style="background:rgb(211,220,64);color:black;"><b>-0.33</b></td>
+<td style="background:rgb(224,224,62);color:black;">-0.46</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(249,207,60);color:black;"><b>28.7</b></td>
+<td style="background:rgb(249,207,60);color:black;">28.7</td>
 <td style="background:rgb(240,158,63);color:white;">35.5</td>
+<td style="background:rgb(240,229,60);color:black;"><b>22.9</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(130,193,73);color:black;">34,796</td>
 <td style="background:rgb(130,193,73);color:black;">34,796</td>
+<td style="background:rgb(130,193,73);color:black;">34,796</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.67</b></td>
+<td>0.67</td>
 <td>0.57</td>
+<td><b>0.74</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="nitrate_canyon" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_canyon_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_productive_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_canyon_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">Nitrate (CANYON-B)</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(118,189,75);color:black;"><b>0.93</b></td>
+<td style="background:rgb(118,189,75);color:black;">0.93</td>
 <td style="background:rgb(135,194,73);color:black;">0.90</td>
+<td style="background:rgb(105,185,76);color:black;"><b>0.95</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(248,200,60);color:black;"><b>2.37</b></td>
+<td style="background:rgb(248,200,60);color:black;">2.37</td>
 <td style="background:rgb(247,193,61);color:black;">2.84</td>
+<td style="background:rgb(249,207,60);color:black;"><b>1.99</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(199,216,65);color:black;">-0.24</td>
-<td style="background:rgb(151,200,71);color:black;"><b>-0.07</b></td>
+<td style="background:rgb(199,216,65);color:black;">-0.241</td>
+<td style="background:rgb(151,200,71);color:black;">-0.070</td>
+<td style="background:rgb(117,189,75);color:black;"><b>-0.029</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(245,186,61);color:black;"><b>31.7</b></td>
+<td style="background:rgb(245,186,61);color:black;">31.7</td>
 <td style="background:rgb(236,140,64);color:white;">38.0</td>
+<td style="background:rgb(252,223,59);color:black;"><b>26.6</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">143,125</td>
 <td style="background:rgb(76,175,80);color:black;">143,125</td>
+<td style="background:rgb(76,175,80);color:black;">143,118</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.63</b></td>
+<td>0.63</td>
 <td>0.56</td>
+<td><b>0.70</b></td>
 </tr>
 </table>
 </div>
@@ -816,43 +385,50 @@
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="oxygen" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/oxygen_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_productive_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="oxygen" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/oxygen_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">Oxygen</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(124,191,74);color:black;"><b>0.92</b></td>
+<td style="background:rgb(124,191,74);color:black;">0.92</td>
 <td style="background:rgb(155,201,70);color:black;">0.87</td>
+<td style="background:rgb(122,190,74);color:black;"><b>0.92</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(234,126,64);color:white;"><b>15.72</b></td>
+<td style="background:rgb(234,126,64);color:white;">15.72</td>
 <td style="background:rgb(232,116,65);color:white;">19.97</td>
+<td style="background:rgb(234,126,64);color:white;"><b>15.58</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(245,187,61);color:black;">3.37</td>
 <td style="background:rgb(246,190,61);color:black;"><b>3.05</b></td>
+<td style="background:rgb(246,190,61);color:black;">3.10</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(119,189,74);color:black;"><b>6.1</b></td>
+<td style="background:rgb(119,189,74);color:black;">6.1</td>
 <td style="background:rgb(131,193,73);color:black;">7.8</td>
+<td style="background:rgb(119,189,74);color:black;"><b>6.1</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">148,441</td>
 <td style="background:rgb(76,175,80);color:black;">148,441</td>
+<td style="background:rgb(76,175,80);color:black;">148,433</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.86</b></td>
+<td>0.86</td>
 <td>0.80</td>
+<td><b>0.87</b></td>
 </tr>
 </table>
 </div>
@@ -863,26 +439,37 @@
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(111,186,75);color:black;"><b>0.94</b></td>
+<td style="background:rgb(111,186,75);color:black;">0.94</td>
+<td style="background:rgb(103,184,76);color:black;"><b>0.95</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(231,111,65);color:white;"><b>22.78</b></td>
+<td style="background:rgb(231,111,65);color:white;">22.78</td>
+<td style="background:rgb(232,117,65);color:white;"><b>19.78</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(236,139,64);color:white;"><b>-11.08</b></td>
+<td style="background:rgb(236,139,64);color:white;">-11.08</td>
+<td style="background:rgb(238,149,63);color:white;"><b>-8.68</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(83,177,79);color:black;"><b>1.1</b></td>
+<td style="background:rgb(83,177,79);color:black;">1.1</td>
+<td style="background:rgb(82,177,79);color:black;"><b>0.9</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">144,317</td>
+<td style="background:rgb(76,175,80);color:black;">144,303</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.93</td>
+<td><b>0.94</b></td>
 </tr>
 </table>
 </div>
@@ -893,108 +480,133 @@
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(109,186,76);color:black;"><b>0.94</b></td>
+<td style="background:rgb(109,186,76);color:black;">0.94</td>
+<td style="background:rgb(102,184,76);color:black;"><b>0.95</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(235,135,64);color:white;"><b>12.43</b></td>
+<td style="background:rgb(235,135,64);color:white;">12.43</td>
+<td style="background:rgb(236,139,64);color:white;"><b>11.23</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(250,209,60);color:black;"><b>1.93</b></td>
+<td style="background:rgb(247,194,61);color:black;">2.78</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(79,176,79);color:black;">0.5</td>
 <td style="background:rgb(79,176,79);color:black;"><b>0.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">134,258</td>
+<td style="background:rgb(76,175,80);color:black;">134,239</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.94</td>
+<td><b>0.95</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="ph_insitu" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/ph_insitu_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_insitu_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_insitu_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_insitu_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_insitu_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_insitu_productive_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="ph_insitu" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ph_insitu_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_insitu_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_insitu_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_insitu_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_insitu_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_insitu_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">pH</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(231,114,65);color:white;"><b>0.50</b></td>
+<td style="background:rgb(231,114,65);color:white;">0.50</td>
 <td style="background:rgb(226,89,67);color:white;">0.46</td>
+<td style="background:rgb(243,174,62);color:black;"><b>0.60</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(121,190,74);color:black;">0.03</td>
-<td style="background:rgb(118,189,75);color:black;"><b>0.03</b></td>
+<td style="background:rgb(121,190,74);color:black;">0.032</td>
+<td style="background:rgb(118,189,75);color:black;">0.030</td>
+<td style="background:rgb(113,187,75);color:black;"><b>0.026</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(90,179,78);color:black;">0.01</td>
-<td style="background:rgb(76,175,80);color:black;"><b>-0.00</b></td>
+<td style="background:rgb(90,179,78);color:black;">0.015</td>
+<td style="background:rgb(76,175,80);color:black;"><b>-0.000</b></td>
+<td style="background:rgb(76,175,80);color:black;">0.008</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
 <td style="background:rgb(78,175,79);color:black;">0.4</td>
-<td style="background:rgb(78,175,79);color:black;"><b>0.4</b></td>
+<td style="background:rgb(78,175,79);color:black;">0.4</td>
+<td style="background:rgb(78,175,79);color:black;"><b>0.3</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(172,207,68);color:black;">15,649</td>
 <td style="background:rgb(172,207,68);color:black;">15,649</td>
+<td style="background:rgb(172,207,68);color:black;">15,590</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.50</b></td>
+<td>0.50</td>
 <td>0.46</td>
+<td><b>0.60</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="ph_content" data-layer="productive" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/ph_content_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_content_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_content_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_content_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_content_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_content_productive_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="ph_content" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ph_content_productive_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_content_productive_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_content_productive_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_content_productive_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_content_productive_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_content_productive_scatter_comparison.png"]]'>
 <div class="table-card-title">pH (CONTENT)</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(246,189,61);color:black;"><b>0.62</b></td>
+<td style="background:rgb(246,189,61);color:black;">0.62</td>
 <td style="background:rgb(234,127,64);color:white;">0.52</td>
+<td style="background:rgb(224,224,62);color:black;"><b>0.75</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(114,187,75);color:black;"><b>0.03</b></td>
-<td style="background:rgb(117,189,75);color:black;">0.03</td>
+<td style="background:rgb(114,187,75);color:black;">0.027</td>
+<td style="background:rgb(117,189,75);color:black;">0.029</td>
+<td style="background:rgb(103,184,76);color:black;"><b>0.020</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(76,175,80);color:black;">0.01</td>
-<td style="background:rgb(76,175,80);color:black;"><b>-0.00</b></td>
+<td style="background:rgb(76,175,80);color:black;">0.007</td>
+<td style="background:rgb(76,175,80);color:black;">-0.002</td>
+<td style="background:rgb(76,175,80);color:black;"><b>0.002</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(78,175,79);color:black;"><b>0.3</b></td>
+<td style="background:rgb(78,175,79);color:black;">0.3</td>
 <td style="background:rgb(78,175,79);color:black;">0.4</td>
+<td style="background:rgb(77,175,79);color:black;"><b>0.3</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">138,082</td>
 <td style="background:rgb(76,175,80);color:black;">138,082</td>
+<td style="background:rgb(76,175,80);color:black;">137,995</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.62</b></td>
+<td>0.62</td>
 <td>0.52</td>
+<td><b>0.75</b></td>
 </tr>
 </table>
 </div>
@@ -1041,29 +653,35 @@
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(236,228,61);color:black;"><b>0.73</b></td>
 <td style="background:rgb(241,162,62);color:black;">0.58</td>
+<td style="background:rgb(251,215,60);color:black;">0.67</td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
 <td style="background:rgb(214,221,63);color:black;"><b>0.35</b></td>
 <td style="background:rgb(221,223,62);color:black;">0.43</td>
+<td style="background:rgb(221,223,62);color:black;">0.42</td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
 <td style="background:rgb(195,215,65);color:black;"><b>0.22</b></td>
 <td style="background:rgb(201,217,65);color:black;">0.25</td>
+<td style="background:rgb(204,218,64);color:black;">0.28</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
 <td style="background:rgb(239,229,60);color:black;"><b>22.9</b></td>
 <td style="background:rgb(251,216,60);color:black;">27.6</td>
+<td style="background:rgb(251,218,59);color:black;">27.2</td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(154,201,70);color:black;">21,832</td>
 <td style="background:rgb(154,201,70);color:black;">21,832</td>
 <td style="background:rgb(154,201,70);color:black;">21,832</td>
 </tr>
@@ -1071,88 +689,103 @@
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
 <td><b>0.56</b></td>
 <td>0.42</td>
+<td>0.49</td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="nitrate" data-layer="meso" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/nitrate_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_meso_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="nitrate" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/nitrate_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_meso_scatter_comparison.png"]]'>
 <div class="table-card-title">Nitrate</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(95,181,77);color:black;"><b>0.97</b></td>
+<td style="background:rgb(95,181,77);color:black;">0.97</td>
 <td style="background:rgb(154,201,70);color:black;">0.87</td>
+<td style="background:rgb(92,180,78);color:black;"><b>0.97</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(249,203,60);color:black;"><b>2.19</b></td>
+<td style="background:rgb(249,203,60);color:black;">2.19</td>
 <td style="background:rgb(244,180,61);color:black;">3.97</td>
+<td style="background:rgb(249,207,60);color:black;"><b>2.02</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(250,233,59);color:black;"><b>-0.89</b></td>
 <td style="background:rgb(253,227,59);color:black;">-1.22</td>
+<td style="background:rgb(253,234,59);color:black;">-0.96</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(156,201,70);color:black;"><b>11.2</b></td>
+<td style="background:rgb(156,201,70);color:black;">11.2</td>
 <td style="background:rgb(203,217,64);color:black;">17.9</td>
+<td style="background:rgb(150,199,71);color:black;"><b>10.3</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(135,194,73);color:black;">32,007</td>
 <td style="background:rgb(135,194,73);color:black;">32,007</td>
+<td style="background:rgb(135,194,73);color:black;">32,007</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.86</b></td>
+<td>0.86</td>
 <td>0.71</td>
+<td><b>0.87</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="nitrate_canyon" data-layer="meso" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_canyon_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_meso_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/nitrate_canyon_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_meso_scatter_comparison.png"]]'>
 <div class="table-card-title">Nitrate (CANYON-B)</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(96,181,77);color:black;"><b>0.97</b></td>
+<td style="background:rgb(96,181,77);color:black;">0.97</td>
 <td style="background:rgb(150,199,71);color:black;">0.88</td>
+<td style="background:rgb(95,181,77);color:black;"><b>0.97</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(249,206,60);color:black;"><b>2.03</b></td>
+<td style="background:rgb(249,206,60);color:black;">2.03</td>
 <td style="background:rgb(244,182,61);color:black;">3.81</td>
+<td style="background:rgb(249,207,60);color:black;"><b>2.03</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(241,230,60);color:black;"><b>-0.70</b></td>
 <td style="background:rgb(252,223,59);color:black;">-1.33</td>
+<td style="background:rgb(249,233,59);color:black;">-0.86</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(149,199,71);color:black;"><b>10.3</b></td>
+<td style="background:rgb(149,199,71);color:black;">10.3</td>
 <td style="background:rgb(214,221,63);color:black;">19.4</td>
+<td style="background:rgb(149,199,71);color:black;"><b>10.3</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">135,540</td>
 <td style="background:rgb(76,175,80);color:black;">135,540</td>
+<td style="background:rgb(76,175,80);color:black;">135,520</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.87</b></td>
+<td>0.87</td>
 <td>0.71</td>
+<td><b>0.87</b></td>
 </tr>
 </table>
 </div>
@@ -1239,43 +872,50 @@
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="oxygen" data-layer="meso" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/oxygen_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_meso_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="oxygen" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/oxygen_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_meso_scatter_comparison.png"]]'>
 <div class="table-card-title">Oxygen</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(112,187,75);color:black;"><b>0.94</b></td>
+<td style="background:rgb(112,187,75);color:black;">0.94</td>
 <td style="background:rgb(171,207,68);color:black;">0.84</td>
+<td style="background:rgb(107,185,76);color:black;"><b>0.95</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(231,115,65);color:white;"><b>20.69</b></td>
+<td style="background:rgb(231,115,65);color:white;">20.69</td>
 <td style="background:rgb(228,97,66);color:white;">32.78</td>
+<td style="background:rgb(232,116,65);color:white;"><b>19.89</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(239,156,63);color:white;"><b>7.34</b></td>
 <td style="background:rgb(239,153,63);color:white;">7.91</td>
+<td style="background:rgb(238,148,63);color:white;">8.82</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(154,201,70);color:black;"><b>10.9</b></td>
+<td style="background:rgb(154,201,70);color:black;">10.9</td>
 <td style="background:rgb(199,216,65);color:black;">17.3</td>
+<td style="background:rgb(150,200,71);color:black;"><b>10.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">140,175</td>
 <td style="background:rgb(76,175,80);color:black;">140,175</td>
+<td style="background:rgb(76,175,80);color:black;">140,155</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.84</b></td>
+<td>0.84</td>
 <td>0.69</td>
+<td><b>0.85</b></td>
 </tr>
 </table>
 </div>
@@ -1286,26 +926,37 @@
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(101,183,77);color:black;"><b>0.96</b></td>
+<td style="background:rgb(101,183,77);color:black;">0.96</td>
+<td style="background:rgb(99,182,77);color:black;"><b>0.96</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(233,121,65);color:white;"><b>17.58</b></td>
+<td style="background:rgb(233,121,65);color:white;">17.58</td>
+<td style="background:rgb(233,123,65);color:white;"><b>16.81</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(237,142,64);color:white;"><b>-10.47</b></td>
+<td style="background:rgb(237,142,64);color:white;">-10.47</td>
+<td style="background:rgb(237,144,63);color:white;"><b>-9.86</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(81,176,79);color:black;">0.8</td>
 <td style="background:rgb(81,176,79);color:black;"><b>0.8</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">136,626</td>
+<td style="background:rgb(76,175,80);color:black;">136,604</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.95</td>
+<td><b>0.95</b></td>
 </tr>
 </table>
 </div>
@@ -1316,107 +967,132 @@
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(110,186,75);color:black;"><b>0.94</b></td>
+<td style="background:rgb(110,186,75);color:black;">0.94</td>
+<td style="background:rgb(105,184,76);color:black;"><b>0.95</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(239,155,63);color:white;"><b>7.51</b></td>
+<td style="background:rgb(239,155,63);color:white;">7.51</td>
+<td style="background:rgb(239,156,63);color:white;"><b>7.25</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
 <td style="background:rgb(244,178,62);color:black;"><b>4.17</b></td>
+<td style="background:rgb(243,176,62);color:black;">4.42</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(78,175,79);color:black;">0.3</td>
 <td style="background:rgb(78,175,79);color:black;"><b>0.3</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">126,040</td>
+<td style="background:rgb(76,175,80);color:black;">126,012</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.94</td>
+<td><b>0.95</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="ph_insitu" data-layer="meso" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/ph_insitu_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_insitu_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_insitu_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_insitu_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_insitu_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_insitu_meso_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="ph_insitu" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ph_insitu_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_insitu_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_insitu_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_insitu_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_insitu_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_insitu_meso_scatter_comparison.png"]]'>
 <div class="table-card-title">pH</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(119,189,74);color:black;"><b>0.93</b></td>
+<td style="background:rgb(119,189,74);color:black;">0.93</td>
 <td style="background:rgb(147,198,71);color:black;">0.88</td>
+<td style="background:rgb(111,186,75);color:black;"><b>0.94</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(129,192,73);color:black;"><b>0.04</b></td>
-<td style="background:rgb(135,194,73);color:black;">0.05</td>
+<td style="background:rgb(129,192,73);color:black;">0.040</td>
+<td style="background:rgb(135,194,73);color:black;">0.046</td>
+<td style="background:rgb(122,190,74);color:black;"><b>0.033</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(116,188,75);color:black;"><b>0.03</b></td>
-<td style="background:rgb(117,188,75);color:black;">0.03</td>
+<td style="background:rgb(116,188,75);color:black;">0.028</td>
+<td style="background:rgb(117,188,75);color:black;">0.029</td>
+<td style="background:rgb(107,185,76);color:black;"><b>0.023</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(79,176,79);color:black;"><b>0.5</b></td>
+<td style="background:rgb(79,176,79);color:black;">0.5</td>
 <td style="background:rgb(80,176,79);color:black;">0.6</td>
+<td style="background:rgb(79,176,79);color:black;"><b>0.4</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(174,208,68);color:black;">14,807</td>
 <td style="background:rgb(174,208,68);color:black;">14,807</td>
+<td style="background:rgb(174,208,68);color:black;">14,807</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.92</b></td>
+<td>0.92</td>
 <td>0.87</td>
+<td><b>0.94</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="ph_content" data-layer="meso" data-surfaceonly="false" data-best="FREEBIORYS" data-figs='[["MEAN map (comparison)", "figures/ph_content_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_content_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_content_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_content_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_content_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_content_meso_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="ph_content" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ph_content_meso_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/ph_content_meso_bias_map_comparison.png"], ["R2 map (comparison)", "figures/ph_content_meso_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/ph_content_meso_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/ph_content_meso_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/ph_content_meso_scatter_comparison.png"]]'>
 <div class="table-card-title">pH (CONTENT)</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(236,228,61);color:black;">0.73</td>
-<td style="background:rgb(133,194,73);color:black;"><b>0.90</b></td>
+<td style="background:rgb(133,194,73);color:black;">0.90</td>
+<td style="background:rgb(131,193,73);color:black;"><b>0.91</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(154,201,70);color:black;">0.08</td>
-<td style="background:rgb(133,194,73);color:black;"><b>0.04</b></td>
+<td style="background:rgb(154,201,70);color:black;">0.075</td>
+<td style="background:rgb(133,194,73);color:black;">0.043</td>
+<td style="background:rgb(131,193,73);color:black;"><b>0.041</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(113,187,75);color:black;">0.03</td>
-<td style="background:rgb(96,181,77);color:black;"><b>0.02</b></td>
+<td style="background:rgb(113,187,75);color:black;">0.026</td>
+<td style="background:rgb(96,181,77);color:black;">0.017</td>
+<td style="background:rgb(83,177,79);color:black;"><b>0.012</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
 <td style="background:rgb(82,177,79);color:black;">1.0</td>
+<td style="background:rgb(79,176,79);color:black;">0.5</td>
 <td style="background:rgb(79,176,79);color:black;"><b>0.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">135,508</td>
 <td style="background:rgb(76,175,80);color:black;">135,508</td>
+<td style="background:rgb(76,175,80);color:black;">134,616</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
 <td>0.72</td>
+<td>0.90</td>
 <td><b>0.90</b></td>
 </tr>
 </table>
@@ -1457,84 +1133,98 @@
 
     <div class="layer-title" id="bgc-emergent">Emergent Properties</div>
     <div class="tables-grid">
-<div class="table-card" data-varkey="chla" data-layer="dcm_depth" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/chla_dcm_depth_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/chla_dcm_depth_bias_map_comparison.png"], ["R2 map (comparison)", "figures/chla_dcm_depth_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/chla_dcm_depth_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/chla_dcm_depth_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/chla_dcm_depth_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="chla" data-layer="dcm_depth" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/chla_dcm_depth_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/chla_dcm_depth_bias_map_comparison.png"], ["R2 map (comparison)", "figures/chla_dcm_depth_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/chla_dcm_depth_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/chla_dcm_depth_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/chla_dcm_depth_scatter_comparison.png"]]'>
 <div class="table-card-title">DCM depth</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(220,53,69);color:white;"><b>0.39</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.39</td>
 <td style="background:rgb(220,53,69);color:white;">0.36</td>
+<td style="background:rgb(224,75,67);color:white;"><b>0.44</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">m</td>
-<td style="background:rgb(228,97,66);color:white;"><b>32.17</b></td>
+<td style="background:rgb(228,97,66);color:white;">32.17</td>
 <td style="background:rgb(228,95,66);color:white;">34.10</td>
+<td style="background:rgb(228,99,66);color:white;"><b>30.88</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">m</td>
-<td style="background:rgb(245,187,61);color:black;"><b>-3.30</b></td>
+<td style="background:rgb(245,187,61);color:black;">-3.30</td>
 <td style="background:rgb(245,187,61);color:black;">-3.33</td>
+<td style="background:rgb(246,192,61);color:black;"><b>-2.89</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(223,72,67);color:white;"><b>47.4</b></td>
+<td style="background:rgb(223,72,67);color:white;">47.4</td>
 <td style="background:rgb(220,53,69);color:white;">50.2</td>
+<td style="background:rgb(226,86,67);color:white;"><b>45.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(103,184,76);color:black;">59,239</td>
 <td style="background:rgb(103,184,76);color:black;">59,132</td>
+<td style="background:rgb(103,184,76);color:black;">59,270</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.20</b></td>
+<td>0.20</td>
 <td>0.18</td>
+<td><b>0.24</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="chla" data-layer="dcm_value" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/chla_dcm_value_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/chla_dcm_value_bias_map_comparison.png"], ["R2 map (comparison)", "figures/chla_dcm_value_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/chla_dcm_value_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/chla_dcm_value_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/chla_dcm_value_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="chla" data-layer="dcm_value" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/chla_dcm_value_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/chla_dcm_value_bias_map_comparison.png"], ["R2 map (comparison)", "figures/chla_dcm_value_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/chla_dcm_value_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/chla_dcm_value_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/chla_dcm_value_scatter_comparison.png"]]'>
 <div class="table-card-title">DCM intensity</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(230,107,65);color:white;"><b>0.49</b></td>
+<td style="background:rgb(230,107,65);color:white;">0.49</td>
 <td style="background:rgb(220,53,69);color:white;">0.24</td>
+<td style="background:rgb(234,128,64);color:white;"><b>0.52</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
 <td style="background:rgb(208,219,64);color:black;"><b>0.30</b></td>
 <td style="background:rgb(213,221,63);color:black;">0.35</td>
+<td style="background:rgb(208,219,64);color:black;">0.30</td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
-<td style="background:rgb(85,178,78);color:black;"><b>0.01</b></td>
-<td style="background:rgb(117,188,75);color:black;">0.03</td>
+<td style="background:rgb(85,178,78);color:black;">0.013</td>
+<td style="background:rgb(117,188,75);color:black;">0.029</td>
+<td style="background:rgb(79,176,79);color:black;"><b>0.011</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(220,53,69);color:white;"><b>53.7</b></td>
+<td style="background:rgb(220,53,69);color:white;">53.7</td>
 <td style="background:rgb(220,53,69);color:white;">63.8</td>
+<td style="background:rgb(220,53,69);color:white;"><b>53.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(103,184,76);color:black;">58,567</td>
 <td style="background:rgb(104,184,76);color:black;">57,221</td>
+<td style="background:rgb(103,184,76);color:black;">58,830</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.23</b></td>
+<td>0.23</td>
 <td>0.09</td>
+<td><b>0.24</b></td>
 </tr>
 </table>
 </div>
@@ -1546,159 +1236,187 @@
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(242,169,62);color:black;">0.59</td>
 <td style="background:rgb(254,230,59);color:black;"><b>0.69</b></td>
+<td style="background:rgb(245,184,61);color:black;">0.62</td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">m</td>
 <td style="background:rgb(227,92,66);color:white;">36.46</td>
 <td style="background:rgb(229,100,66);color:white;"><b>30.29</b></td>
+<td style="background:rgb(227,92,66);color:white;">36.38</td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">m</td>
 <td style="background:rgb(243,173,62);color:black;">4.68</td>
 <td style="background:rgb(245,186,61);color:black;"><b>-3.41</b></td>
+<td style="background:rgb(243,176,62);color:black;">4.34</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
 <td style="background:rgb(220,53,69);color:white;">88.1</td>
 <td style="background:rgb(220,53,69);color:white;"><b>71.2</b></td>
+<td style="background:rgb(220,53,69);color:white;">88.0</td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(124,191,74);color:black;">39,260</td>
 <td style="background:rgb(124,191,74);color:black;">39,283</td>
+<td style="background:rgb(124,191,74);color:black;">39,250</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
 <td>0.07</td>
 <td><b>0.20</b></td>
+<td>0.07</td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="nitrate_canyon" data-layer="nitracline" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_nitracline_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_nitracline_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_nitracline_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_nitracline_rmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_nitracline_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="nitracline" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/nitrate_canyon_nitracline_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/nitrate_canyon_nitracline_bias_map_comparison.png"], ["R2 map (comparison)", "figures/nitrate_canyon_nitracline_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/nitrate_canyon_nitracline_rmsd_map_comparison.png"], ["Scatter (comparison)", "figures/nitrate_canyon_nitracline_scatter_comparison.png"]]'>
 <div class="table-card-title">Nitracline depth (CANYON-B)</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(210,220,64);color:black;"><b>0.77</b></td>
+<td style="background:rgb(210,220,64);color:black;">0.77</td>
 <td style="background:rgb(254,231,59);color:black;">0.69</td>
+<td style="background:rgb(193,214,66);color:black;"><b>0.80</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">m</td>
-<td style="background:rgb(230,106,66);color:white;"><b>25.84</b></td>
+<td style="background:rgb(230,106,66);color:white;">25.84</td>
 <td style="background:rgb(229,99,66);color:white;">30.46</td>
+<td style="background:rgb(230,108,65);color:white;"><b>24.45</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">m</td>
 <td style="background:rgb(243,231,60);color:black;"><b>-0.75</b></td>
 <td style="background:rgb(253,229,59);color:black;">-1.16</td>
+<td style="background:rgb(252,234,59);color:black;">-0.94</td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(220,53,69);color:white;"><b>58.0</b></td>
+<td style="background:rgb(220,53,69);color:white;">58.0</td>
 <td style="background:rgb(220,53,69);color:white;">68.2</td>
+<td style="background:rgb(220,53,69);color:white;"><b>54.8</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">148,004</td>
 <td style="background:rgb(76,175,80);color:black;">147,537</td>
+<td style="background:rgb(76,175,80);color:black;">147,608</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.33</b></td>
+<td>0.33</td>
 <td>0.22</td>
+<td><b>0.36</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="oxygen" data-layer="o2min_depth" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/oxygen_o2min_depth_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_o2min_depth_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_o2min_depth_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_o2min_depth_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_o2min_depth_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_o2min_depth_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="oxygen" data-layer="o2min_depth" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/oxygen_o2min_depth_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_o2min_depth_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_o2min_depth_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_o2min_depth_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_o2min_depth_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_o2min_depth_scatter_comparison.png"]]'>
 <div class="table-card-title">O₂ min depth</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(251,233,59);color:black;"><b>0.71</b></td>
+<td style="background:rgb(251,233,59);color:black;">0.71</td>
 <td style="background:rgb(221,59,68);color:white;">0.41</td>
+<td style="background:rgb(242,230,60);color:black;"><b>0.72</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">m</td>
-<td style="background:rgb(220,53,69);color:white;"><b>301.91</b></td>
+<td style="background:rgb(220,53,69);color:white;">301.91</td>
 <td style="background:rgb(220,53,69);color:white;">480.74</td>
+<td style="background:rgb(220,53,69);color:white;"><b>292.24</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">m</td>
-<td style="background:rgb(221,60,68);color:white;"><b>83.52</b></td>
+<td style="background:rgb(221,60,68);color:white;">83.52</td>
 <td style="background:rgb(220,53,69);color:white;">145.18</td>
+<td style="background:rgb(221,61,68);color:white;"><b>79.89</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(236,137,64);color:white;"><b>38.4</b></td>
+<td style="background:rgb(236,137,64);color:white;">38.4</td>
 <td style="background:rgb(220,53,69);color:white;">60.9</td>
+<td style="background:rgb(238,146,63);color:white;"><b>37.1</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">152,224</td>
 <td style="background:rgb(76,175,80);color:black;">151,767</td>
+<td style="background:rgb(76,175,80);color:black;">152,121</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.44</b></td>
+<td>0.44</td>
 <td>0.16</td>
+<td><b>0.45</b></td>
 </tr>
 </table>
 </div>
 </div>
-<div class="table-card" data-varkey="oxygen" data-layer="o2min_value" data-surfaceonly="false" data-best="BIOMER4" data-figs='[["MEAN map (comparison)", "figures/oxygen_o2min_value_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_o2min_value_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_o2min_value_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_o2min_value_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_o2min_value_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_o2min_value_scatter_comparison.png"]]'>
+<div class="table-card" data-varkey="oxygen" data-layer="o2min_value" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/oxygen_o2min_value_mean_map_comparison.png"], ["BIAS map (comparison)", "figures/oxygen_o2min_value_bias_map_comparison.png"], ["R2 map (comparison)", "figures/oxygen_o2min_value_r2_map_comparison.png"], ["RMSD map (comparison)", "figures/oxygen_o2min_value_rmsd_map_comparison.png"], ["NRMSD map (comparison)", "figures/oxygen_o2min_value_nrmsd_map_comparison.png"], ["Scatter (comparison)", "figures/oxygen_o2min_value_scatter_comparison.png"]]'>
 <div class="table-card-title">O₂ min value</div>
 <div class="table-container">
 <table>
 <tr><th>Metric</th><th>Units</th>
 <th>BIOMER4</th>
 <th>FREEBIORYS</th>
+<th>BIORYS4</th>
 </tr>
 <tr><td class="var-name">R²</td>
 <td style="font-size:11px;color:#718096;">—</td>
-<td style="background:rgb(117,189,75);color:black;"><b>0.93</b></td>
+<td style="background:rgb(117,189,75);color:black;">0.93</td>
 <td style="background:rgb(165,205,69);color:black;">0.85</td>
+<td style="background:rgb(117,188,75);color:black;"><b>0.93</b></td>
 </tr>
 <tr><td class="var-name">RMSD</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(229,103,66);color:white;"><b>28.04</b></td>
+<td style="background:rgb(229,103,66);color:white;">28.04</td>
 <td style="background:rgb(227,89,66);color:white;">39.77</td>
+<td style="background:rgb(229,104,66);color:white;"><b>27.27</b></td>
 </tr>
 <tr><td class="var-name">Bias (mod − obs)</td>
 <td style="font-size:11px;color:#718096;">mmol m⁻³</td>
-<td style="background:rgb(234,128,64);color:white;"><b>14.66</b></td>
+<td style="background:rgb(234,128,64);color:white;">14.66</td>
 <td style="background:rgb(233,125,65);color:white;">15.89</td>
+<td style="background:rgb(235,131,64);color:white;"><b>13.62</b></td>
 </tr>
 <tr><td class="var-name">NRMSD</td>
 <td style="font-size:11px;color:#718096;">%</td>
-<td style="background:rgb(226,225,62);color:black;"><b>21.1</b></td>
+<td style="background:rgb(226,225,62);color:black;">21.1</td>
 <td style="background:rgb(248,199,60);color:black;">29.9</td>
+<td style="background:rgb(222,224,62);color:black;"><b>20.5</b></td>
 </tr>
 <tr><td class="var-name">N</td>
 <td style="font-size:11px;color:#718096;">—</td>
 <td style="background:rgb(76,175,80);color:black;">151,837</td>
 <td style="background:rgb(76,175,80);color:black;">151,638</td>
+<td style="background:rgb(76,175,80);color:black;">151,711</td>
 </tr>
 <tr><td class="var-name">Index</td>
 <td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
-<td><b>0.73</b></td>
+<td>0.73</td>
 <td>0.60</td>
+<td><b>0.74</b></td>
 </tr>
 </table>
 </div>
@@ -1706,7 +1424,1059 @@
 
     </div>
 
-    <div class="section-title" id="insitu-data">
+    <div class="section-title" id="ibi"> Regional assessment — Iberia–Biscay–Ireland (IBI) <a href="https://data.marine.copernicus.eu/product/IBI_MULTIYEAR_BGC_005_003/description" target="_blank">CMEMS IBI 005_003</a> </div>
+<p class="section-note">Argo delayed-mode profiles inside the IBI36RYS domain (1/36°), evaluated jointly for IBI36RYS, BIORYS4, FREEBIORYS on identical matchups (same N in every column). IBI36RYS and BIORYS4 are sampled from monthly means (IBI36RYS: mean of days 2, 5, …, 29 of its daily archive), FREEBIORYS from daily fields. Profiles per variable — oxygen: 10,838; nitrate_canyon: 10,361; ph_content: 10,363; dic: 6,501; chla: 3,759; nitrate: 977; ph_insitu: 350. FREEBIORYS has no DIC/alkalinity, and its sensor-nitrate colocation is not reused (see note above).</p>
+<div class="layer-title" id="ibi-productive_layer">Productive layer</div>
+<div class="tables-grid">
+<div class="table-card" data-varkey="chla" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/chla_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/chla_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/chla_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/chla_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/chla_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/chla_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Chlorophyll a</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.18</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.16</td>
+<td style="background:rgb(220,53,69);color:white;">0.01</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(202,217,65);color:black;"><b>0.26</b></td>
+<td style="background:rgb(202,217,65);color:black;">0.26</td>
+<td style="background:rgb(219,223,63);color:black;">0.40</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(131,193,73);color:black;"><b>-0.042</b></td>
+<td style="background:rgb(138,196,72);color:black;">-0.050</td>
+<td style="background:rgb(192,214,66);color:black;">-0.200</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;"><b>63.1</b></td>
+<td style="background:rgb(220,53,69);color:white;">64.1</td>
+<td style="background:rgb(220,53,69);color:white;">98.6</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(250,233,59);color:black;">3,459</td>
+<td style="background:rgb(250,233,59);color:black;">3,459</td>
+<td style="background:rgb(250,233,59);color:black;">3,459</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.07</b></td>
+<td>0.06</td>
+<td>0.00</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ibi/nitrate_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/nitrate_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/nitrate_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/nitrate_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/nitrate_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/nitrate_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Nitrate</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(187,212,66);color:black;">0.81</td>
+<td style="background:rgb(176,208,68);color:black;"><b>0.83</b></td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(252,222,59);color:black;">1.36</td>
+<td style="background:rgb(254,230,59);color:black;"><b>1.11</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(235,228,61);color:black;">0.598</td>
+<td style="background:rgb(105,184,76);color:black;"><b>-0.021</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;">64.6</td>
+<td style="background:rgb(220,53,69);color:white;"><b>52.8</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(243,172,62);color:black;">970</td>
+<td style="background:rgb(243,172,62);color:black;">970</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.29</td>
+<td><b>0.39</b></td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ibi/nitrate_canyon_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/nitrate_canyon_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/nitrate_canyon_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/nitrate_canyon_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/nitrate_canyon_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/nitrate_canyon_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Nitrate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.37</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.32</td>
+<td style="background:rgb(220,53,69);color:white;">0.20</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(252,220,59);color:black;">1.44</td>
+<td style="background:rgb(252,223,59);color:black;"><b>1.33</b></td>
+<td style="background:rgb(252,220,59);color:black;">1.44</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(196,215,65);color:black;">0.22</td>
+<td style="background:rgb(191,213,66);color:black;"><b>-0.19</b></td>
+<td style="background:rgb(239,229,60);color:black;">-0.67</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;">107.5</td>
+<td style="background:rgb(220,53,69);color:white;"><b>99.3</b></td>
+<td style="background:rgb(220,53,69);color:white;">107.6</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(199,216,65);color:black;">9,290</td>
+<td style="background:rgb(199,216,65);color:black;">9,290</td>
+<td style="background:rgb(199,216,65);color:black;">9,290</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.00</td>
+<td><b>0.00</b></td>
+<td>0.00</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="phosphate" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/phosphate_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/phosphate_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/phosphate_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/phosphate_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/phosphate_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/phosphate_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Phosphate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(238,229,60);color:black;"><b>0.73</b></td>
+<td style="background:rgb(231,113,65);color:white;">0.50</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(144,197,71);color:black;"><b>0.058</b></td>
+<td style="background:rgb(144,198,71);color:black;">0.059</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(95,181,77);color:black;">0.017</td>
+<td style="background:rgb(76,175,80);color:black;"><b>-0.008</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;"><b>83.7</b></td>
+<td style="background:rgb(220,53,69);color:white;">84.7</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(198,216,65);color:black;">9,437</td>
+<td style="background:rgb(198,216,65);color:black;">9,437</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.12</b></td>
+<td>0.08</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="silicate" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/silicate_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/silicate_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/silicate_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/silicate_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/silicate_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/silicate_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Silicate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(226,85,67);color:white;"><b>0.45</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.08</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(225,224,62);color:black;">0.46</td>
+<td style="background:rgb(223,224,62);color:black;"><b>0.45</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(206,218,64);color:black;">0.287</td>
+<td style="background:rgb(117,188,75);color:black;"><b>-0.029</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(245,183,61);color:black;">32.1</td>
+<td style="background:rgb(246,190,61);color:black;"><b>31.1</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(199,216,65);color:black;">9,176</td>
+<td style="background:rgb(199,216,65);color:black;">9,176</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.31</b></td>
+<td>0.06</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="oxygen" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/oxygen_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/oxygen_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/oxygen_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/oxygen_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/oxygen_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/oxygen_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Oxygen</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(251,215,60);color:black;"><b>0.67</b></td>
+<td style="background:rgb(249,208,60);color:black;">0.66</td>
+<td style="background:rgb(227,94,66);color:white;">0.47</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(237,143,64);color:white;"><b>10.25</b></td>
+<td style="background:rgb(236,138,64);color:white;">11.37</td>
+<td style="background:rgb(234,130,64);color:white;">13.96</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(244,181,61);color:black;"><b>3.87</b></td>
+<td style="background:rgb(241,164,62);color:black;">6.03</td>
+<td style="background:rgb(240,157,63);color:white;">7.18</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(106,185,76);color:black;"><b>4.2</b></td>
+<td style="background:rgb(109,186,76);color:black;">4.7</td>
+<td style="background:rgb(117,188,75);color:black;">5.8</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(191,213,66);color:black;">10,669</td>
+<td style="background:rgb(191,213,66);color:black;">10,669</td>
+<td style="background:rgb(191,213,66);color:black;">10,669</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.64</b></td>
+<td>0.63</td>
+<td>0.44</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="dic" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/dic_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/dic_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/dic_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/dic_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/dic_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/dic_productive_scatter_comparison.webp"]]'> <div class="table-card-title">DIC (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(102,184,76);color:black;"><b>0.95</b></td>
+<td style="background:rgb(108,186,76);color:black;">0.94</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(228,96,66);color:white;"><b>33.45</b></td>
+<td style="background:rgb(226,85,67);color:white;">43.55</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(230,105,66);color:white;"><b>-26.52</b></td>
+<td style="background:rgb(228,94,66);color:white;">-34.83</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(86,178,78);color:black;"><b>1.5</b></td>
+<td style="background:rgb(89,179,78);color:black;">1.9</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(217,222,63);color:black;">6,489</td>
+<td style="background:rgb(217,222,63);color:black;">6,489</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.94</b></td>
+<td>0.93</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="alk" data-layer="productive" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/alk_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/alk_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/alk_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/alk_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/alk_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/alk_productive_scatter_comparison.webp"]]'> <div class="table-card-title">Alkalinity (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(91,180,78);color:black;"><b>0.97</b></td>
+<td style="background:rgb(96,181,77);color:black;">0.97</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(230,105,66);color:white;"><b>26.30</b></td>
+<td style="background:rgb(227,93,66);color:white;">35.50</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(232,119,65);color:white;"><b>-18.59</b></td>
+<td style="background:rgb(230,107,66);color:white;">-25.40</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(83,177,79);color:black;"><b>1.0</b></td>
+<td style="background:rgb(85,178,78);color:black;">1.4</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(217,222,63);color:black;">6,489</td>
+<td style="background:rgb(217,222,63);color:black;">6,489</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.96</b></td>
+<td>0.95</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="ph_insitu" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ibi/ph_insitu_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/ph_insitu_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/ph_insitu_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/ph_insitu_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/ph_insitu_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/ph_insitu_productive_scatter_comparison.webp"]]'> <div class="table-card-title">pH</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(229,101,66);color:white;">0.48</td>
+<td style="background:rgb(241,164,62);color:black;"><b>0.58</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.32</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(89,179,78);color:black;">0.014</td>
+<td style="background:rgb(87,178,78);color:black;"><b>0.013</b></td>
+<td style="background:rgb(103,184,76);color:black;">0.020</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(76,175,80);color:black;"><b>0.003</b></td>
+<td style="background:rgb(76,175,80);color:black;">0.003</td>
+<td style="background:rgb(76,175,80);color:black;">-0.009</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(77,175,79);color:black;">0.2</td>
+<td style="background:rgb(77,175,79);color:black;"><b>0.2</b></td>
+<td style="background:rgb(77,175,79);color:black;">0.3</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(232,119,65);color:white;">350</td>
+<td style="background:rgb(232,119,65);color:white;">350</td>
+<td style="background:rgb(232,119,65);color:white;">350</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.48</td>
+<td><b>0.58</b></td>
+<td>0.32</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="ph_content" data-layer="productive" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ibi/ph_content_productive_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/ph_content_productive_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/ph_content_productive_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/ph_content_productive_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/ph_content_productive_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/ph_content_productive_scatter_comparison.webp"]]'> <div class="table-card-title">pH (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(247,197,61);color:black;">0.64</td>
+<td style="background:rgb(238,229,60);color:black;"><b>0.73</b></td>
+<td style="background:rgb(242,170,62);color:black;">0.59</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(95,181,77);color:black;">0.016</td>
+<td style="background:rgb(90,179,78);color:black;"><b>0.015</b></td>
+<td style="background:rgb(107,185,76);color:black;">0.022</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(76,175,80);color:black;">-0.004</td>
+<td style="background:rgb(76,175,80);color:black;"><b>0.001</b></td>
+<td style="background:rgb(76,175,80);color:black;">-0.009</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(77,175,79);color:black;">0.2</td>
+<td style="background:rgb(77,175,79);color:black;"><b>0.2</b></td>
+<td style="background:rgb(77,175,79);color:black;">0.3</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(193,214,66);color:black;">10,341</td>
+<td style="background:rgb(193,214,66);color:black;">10,341</td>
+<td style="background:rgb(193,214,66);color:black;">10,341</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.64</td>
+<td><b>0.73</b></td>
+<td>0.59</td>
+</tr>
+</table> </div> </div>
+</div>
+<div class="layer-title" id="ibi-mesopelagic_layer">Mesopelagic layer</div>
+<div class="tables-grid">
+<div class="table-card" data-varkey="chla" data-layer="meso" data-surfaceonly="false" data-best="FREEBIORYS" data-figs='[["MEAN map (comparison)", "figures/ibi/chla_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/chla_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/chla_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/chla_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/chla_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/chla_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Chlorophyll a</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(237,229,61);color:black;"><b>0.73</b></td>
+<td style="background:rgb(244,231,60);color:black;">0.72</td>
+<td style="background:rgb(250,233,59);color:black;">0.71</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(213,221,63);color:black;">0.35</td>
+<td style="background:rgb(215,221,63);color:black;">0.36</td>
+<td style="background:rgb(209,219,64);color:black;"><b>0.31</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(186,212,66);color:black;">0.174</td>
+<td style="background:rgb(192,213,66);color:black;">0.198</td>
+<td style="background:rgb(161,203,69);color:black;"><b>0.090</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(246,232,59);color:black;">23.9</td>
+<td style="background:rgb(254,234,59);color:black;">25.1</td>
+<td style="background:rgb(229,226,61);color:black;"><b>21.5</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(238,147,63);color:white;">601</td>
+<td style="background:rgb(238,147,63);color:white;">601</td>
+<td style="background:rgb(238,147,63);color:white;">601</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.55</td>
+<td>0.54</td>
+<td><b>0.56</b></td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/nitrate_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/nitrate_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/nitrate_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/nitrate_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/nitrate_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/nitrate_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Nitrate</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(110,186,75);color:black;"><b>0.94</b></td>
+<td style="background:rgb(112,187,75);color:black;">0.94</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(242,230,60);color:black;"><b>0.73</b></td>
+<td style="background:rgb(253,229,59);color:black;">1.14</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(191,213,66);color:black;"><b>-0.19</b></td>
+<td style="background:rgb(249,233,59);color:black;">-0.88</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(137,195,72);color:black;"><b>8.6</b></td>
+<td style="background:rgb(172,207,68);color:black;">13.5</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(242,171,62);color:black;">944</td>
+<td style="background:rgb(242,171,62);color:black;">944</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.86</b></td>
+<td>0.81</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/nitrate_canyon_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/nitrate_canyon_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/nitrate_canyon_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/nitrate_canyon_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/nitrate_canyon_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/nitrate_canyon_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Nitrate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(135,194,73);color:black;"><b>0.90</b></td>
+<td style="background:rgb(139,196,72);color:black;">0.89</td>
+<td style="background:rgb(152,200,71);color:black;">0.87</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(253,225,59);color:black;"><b>1.26</b></td>
+<td style="background:rgb(251,214,60);color:black;">1.68</td>
+<td style="background:rgb(251,218,59);color:black;">1.53</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(242,230,60);color:black;"><b>-0.73</b></td>
+<td style="background:rgb(253,226,59);color:black;">-1.25</td>
+<td style="background:rgb(243,231,60);color:black;">-0.75</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(180,209,67);color:black;"><b>14.5</b></td>
+<td style="background:rgb(214,221,63);color:black;">19.3</td>
+<td style="background:rgb(202,217,65);color:black;">17.6</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(196,215,65);color:black;">9,867</td>
+<td style="background:rgb(196,215,65);color:black;">9,867</td>
+<td style="background:rgb(196,215,65);color:black;">9,867</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.77</b></td>
+<td>0.72</td>
+<td>0.72</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="phosphate" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/phosphate_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/phosphate_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/phosphate_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/phosphate_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/phosphate_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/phosphate_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Phosphate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(93,180,77);color:black;"><b>0.97</b></td>
+<td style="background:rgb(120,190,74);color:black;">0.92</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(135,194,73);color:black;"><b>0.046</b></td>
+<td style="background:rgb(163,204,69);color:black;">0.096</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(81,176,79);color:black;"><b>0.012</b></td>
+<td style="background:rgb(149,199,71);color:black;">0.066</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(152,200,71);color:black;"><b>10.6</b></td>
+<td style="background:rgb(234,228,61);color:black;">22.2</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(196,215,65);color:black;">9,867</td>
+<td style="background:rgb(196,215,65);color:black;">9,867</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.87</b></td>
+<td>0.72</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="silicate" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/silicate_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/silicate_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/silicate_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/silicate_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/silicate_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/silicate_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Silicate (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(236,228,61);color:black;"><b>0.73</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.29</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(247,232,59);color:black;"><b>0.82</b></td>
+<td style="background:rgb(250,209,60);color:black;">1.90</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(216,222,63);color:black;"><b>-0.37</b></td>
+<td style="background:rgb(254,234,59);color:black;">-0.98</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(182,210,67);color:black;"><b>14.9</b></td>
+<td style="background:rgb(241,165,62);color:black;">34.5</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(196,215,65);color:black;">9,838</td>
+<td style="background:rgb(196,215,65);color:black;">9,838</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.62</b></td>
+<td>0.19</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="oxygen" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/oxygen_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/oxygen_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/oxygen_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/oxygen_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/oxygen_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/oxygen_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Oxygen</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(195,215,65);color:black;"><b>0.80</b></td>
+<td style="background:rgb(199,216,65);color:black;">0.79</td>
+<td style="background:rgb(230,106,66);color:white;">0.49</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(235,133,64);color:white;"><b>12.92</b></td>
+<td style="background:rgb(233,124,65);color:white;">16.22</td>
+<td style="background:rgb(234,125,64);color:white;">15.83</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(238,150,63);color:white;">8.42</td>
+<td style="background:rgb(235,134,64);color:white;">12.81</td>
+<td style="background:rgb(246,191,61);color:black;"><b>-3.02</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(121,190,74);color:black;"><b>6.3</b></td>
+<td style="background:rgb(132,194,73);color:black;">7.9</td>
+<td style="background:rgb(131,193,73);color:black;">7.7</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(194,214,66);color:black;">10,154</td>
+<td style="background:rgb(194,214,66);color:black;">10,154</td>
+<td style="background:rgb(194,214,66);color:black;">10,154</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.75</b></td>
+<td>0.73</td>
+<td>0.45</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="dic" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/dic_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/dic_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/dic_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/dic_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/dic_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/dic_meso_scatter_comparison.webp"]]'> <div class="table-card-title">DIC (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(86,178,78);color:black;"><b>0.98</b></td>
+<td style="background:rgb(97,182,77);color:black;">0.96</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(229,101,66);color:white;"><b>29.65</b></td>
+<td style="background:rgb(227,93,66);color:white;">36.15</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(230,106,66);color:white;"><b>-25.98</b></td>
+<td style="background:rgb(229,99,66);color:white;">-30.53</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(85,178,78);color:black;"><b>1.3</b></td>
+<td style="background:rgb(87,178,78);color:black;">1.6</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,223,63);color:black;">6,152</td>
+<td style="background:rgb(220,223,63);color:black;">6,152</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.97</b></td>
+<td>0.95</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="alk" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/alk_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/alk_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/alk_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/alk_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/alk_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/alk_meso_scatter_comparison.webp"]]'> <div class="table-card-title">Alkalinity (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(79,176,79);color:black;"><b>0.99</b></td>
+<td style="background:rgb(84,177,79);color:black;">0.99</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(232,120,65);color:white;"><b>18.11</b></td>
+<td style="background:rgb(230,107,65);color:white;">25.05</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(236,137,64);color:white;"><b>-11.81</b></td>
+<td style="background:rgb(233,123,65);color:white;">-16.89</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(81,176,79);color:black;"><b>0.7</b></td>
+<td style="background:rgb(82,177,79);color:black;">1.0</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,223,63);color:black;">6,152</td>
+<td style="background:rgb(220,223,63);color:black;">6,152</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.99</b></td>
+<td>0.98</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="ph_insitu" data-layer="meso" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[["MEAN map (comparison)", "figures/ibi/ph_insitu_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/ph_insitu_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/ph_insitu_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/ph_insitu_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/ph_insitu_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/ph_insitu_meso_scatter_comparison.webp"]]'> <div class="table-card-title">pH</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(238,149,63);color:white;"><b>0.56</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.30</td>
+<td style="background:rgb(220,53,69);color:white;">0.01</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(116,188,75);color:black;">0.028</td>
+<td style="background:rgb(109,186,76);color:black;">0.024</td>
+<td style="background:rgb(104,184,76);color:black;"><b>0.021</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(112,187,75);color:black;">0.025</td>
+<td style="background:rgb(99,182,77);color:black;">0.018</td>
+<td style="background:rgb(76,175,80);color:black;"><b>0.006</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(78,175,79);color:black;">0.4</td>
+<td style="background:rgb(78,175,79);color:black;">0.3</td>
+<td style="background:rgb(77,175,79);color:black;"><b>0.3</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(232,117,65);color:white;">339</td>
+<td style="background:rgb(232,117,65);color:white;">339</td>
+<td style="background:rgb(232,117,65);color:white;">339</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.56</b></td>
+<td>0.29</td>
+<td>0.01</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="ph_content" data-layer="meso" data-surfaceonly="false" data-best="BIORYS4" data-figs='[["MEAN map (comparison)", "figures/ibi/ph_content_meso_mean_map_comparison.webp"], ["BIAS map (comparison)", "figures/ibi/ph_content_meso_bias_map_comparison.webp"], ["R2 map (comparison)", "figures/ibi/ph_content_meso_r2_map_comparison.webp"], ["RMSD map (comparison)", "figures/ibi/ph_content_meso_rmsd_map_comparison.webp"], ["NRMSD map (comparison)", "figures/ibi/ph_content_meso_nrmsd_map_comparison.webp"], ["Scatter (comparison)", "figures/ibi/ph_content_meso_scatter_comparison.webp"]]'> <div class="table-card-title">pH (CONTENT)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(132,194,73);color:black;">0.90</td>
+<td style="background:rgb(122,190,74);color:black;"><b>0.92</b></td>
+<td style="background:rgb(156,201,70);color:black;">0.87</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(88,179,78);color:black;">0.014</td>
+<td style="background:rgb(82,177,79);color:black;"><b>0.012</b></td>
+<td style="background:rgb(85,178,78);color:black;">0.013</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(76,175,80);color:black;">0.006</td>
+<td style="background:rgb(76,175,80);color:black;">0.006</td>
+<td style="background:rgb(76,175,80);color:black;"><b>-0.000</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(77,175,79);color:black;">0.2</td>
+<td style="background:rgb(77,175,79);color:black;"><b>0.1</b></td>
+<td style="background:rgb(77,175,79);color:black;">0.2</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(196,215,65);color:black;">9,865</td>
+<td style="background:rgb(196,215,65);color:black;">9,865</td>
+<td style="background:rgb(196,215,65);color:black;">9,865</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.90</td>
+<td><b>0.92</b></td>
+<td>0.86</td>
+</tr>
+</table> </div> </div>
+</div>
+<div class="layer-title" id="ibi-emergent_properties">Emergent properties</div>
+<div class="tables-grid">
+<div class="table-card" data-varkey="chla" data-layer="dcm_depth" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[]'> <div class="table-card-title">DCM depth</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.34</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.34</td>
+<td style="background:rgb(220,53,69);color:white;">0.13</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(232,118,65);color:white;">18.98</td>
+<td style="background:rgb(232,118,65);color:white;"><b>18.88</b></td>
+<td style="background:rgb(230,108,65);color:white;">24.50</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(242,169,62);color:black;">-5.29</td>
+<td style="background:rgb(242,169,62);color:black;"><b>-5.25</b></td>
+<td style="background:rgb(241,167,62);color:black;">5.55</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(241,165,62);color:black;">34.5</td>
+<td style="background:rgb(241,167,62);color:black;"><b>34.3</b></td>
+<td style="background:rgb(227,92,66);color:white;">44.5</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(246,232,59);color:black;">3,697</td>
+<td style="background:rgb(246,232,59);color:black;">3,693</td>
+<td style="background:rgb(246,232,59);color:black;">3,693</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.22</b></td>
+<td>0.22</td>
+<td>0.07</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="chla" data-layer="dcm_value" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[]'> <div class="table-card-title">DCM intensity</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;">0.19</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.19</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.07</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(211,220,64);color:black;"><b>0.33</b></td>
+<td style="background:rgb(211,220,64);color:black;">0.33</td>
+<td style="background:rgb(216,222,63);color:black;">0.37</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">log₁₀(mg m⁻³)</td>
+<td style="background:rgb(180,210,67);color:black;"><b>-0.15</b></td>
+<td style="background:rgb(183,211,67);color:black;">-0.16</td>
+<td style="background:rgb(190,213,66);color:black;">-0.19</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;"><b>102.1</b></td>
+<td style="background:rgb(220,53,69);color:white;">103.6</td>
+<td style="background:rgb(220,53,69);color:white;">115.4</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(246,232,59);color:black;">3,704</td>
+<td style="background:rgb(247,232,59);color:black;">3,671</td>
+<td style="background:rgb(246,232,59);color:black;">3,727</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.00</b></td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate" data-layer="nitracline" data-surfaceonly="false" data-best="BIORYS4" data-figs='[]'> <div class="table-card-title">Nitracline depth</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;">0.18</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.27</b></td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(226,85,67);color:white;">43.41</td>
+<td style="background:rgb(227,89,66);color:white;"><b>39.28</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(252,223,59);color:black;"><b>1.34</b></td>
+<td style="background:rgb(238,150,63);color:white;">8.47</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;">104.6</td>
+<td style="background:rgb(220,53,69);color:white;"><b>94.6</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(243,172,62);color:black;">974</td>
+<td style="background:rgb(243,172,62);color:black;">974</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.00</td>
+<td><b>0.01</b></td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="nitrate_canyon" data-layer="nitracline" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[]'> <div class="table-card-title">Nitracline depth (CANYON-B)</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(236,137,64);color:white;"><b>0.54</b></td>
+<td style="background:rgb(227,90,66);color:white;">0.46</td>
+<td style="background:rgb(220,53,69);color:white;">0.33</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(230,108,65);color:white;"><b>24.41</b></td>
+<td style="background:rgb(230,105,66);color:white;">26.18</td>
+<td style="background:rgb(228,97,66);color:white;">32.57</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(244,181,61);color:black;">-3.86</td>
+<td style="background:rgb(247,195,61);color:black;"><b>2.71</b></td>
+<td style="background:rgb(235,133,64);color:white;">12.96</td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;"><b>55.6</b></td>
+<td style="background:rgb(220,53,69);color:white;">59.7</td>
+<td style="background:rgb(220,53,69);color:white;">74.2</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(193,214,66);color:black;">10,306</td>
+<td style="background:rgb(193,214,66);color:black;">10,305</td>
+<td style="background:rgb(193,214,66);color:black;">10,300</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.24</b></td>
+<td>0.19</td>
+<td>0.09</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="oxygen" data-layer="o2min_depth" data-surfaceonly="false" data-best="BIORYS4" data-figs='[]'> <div class="table-card-title">O₂ min depth</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(220,53,69);color:white;">0.00</td>
+<td style="background:rgb(220,53,69);color:white;"><b>0.40</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.01</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(220,53,69);color:white;">706.21</td>
+<td style="background:rgb(220,53,69);color:white;"><b>247.47</b></td>
+<td style="background:rgb(220,53,69);color:white;">288.00</td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">m</td>
+<td style="background:rgb(220,53,69);color:white;">430.29</td>
+<td style="background:rgb(220,53,69);color:white;">115.61</td>
+<td style="background:rgb(238,148,63);color:white;"><b>-8.88</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(220,53,69);color:white;">131.3</td>
+<td style="background:rgb(225,82,67);color:white;"><b>46.0</b></td>
+<td style="background:rgb(220,53,69);color:white;">53.5</td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(192,213,66);color:black;">10,607</td>
+<td style="background:rgb(192,213,66);color:black;">10,606</td>
+<td style="background:rgb(192,213,66);color:black;">10,601</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td>0.00</td>
+<td><b>0.21</b></td>
+<td>0.01</td>
+</tr>
+</table> </div> </div>
+<div class="table-card" data-varkey="oxygen" data-layer="o2min_value" data-surfaceonly="false" data-best="IBI36RYS" data-figs='[]'> <div class="table-card-title">O₂ min value</div> <div class="table-container"> <table>
+<tr><th>Metric</th><th>Units</th>
+<th>IBI36RYS</th>
+<th>BIORYS4</th>
+<th>FREEBIORYS</th>
+</tr>
+<tr><td class="var-name">R²</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(232,118,65);color:white;"><b>0.51</b></td>
+<td style="background:rgb(220,53,69);color:white;">0.38</td>
+<td style="background:rgb(220,53,69);color:white;">0.31</td>
+</tr>
+<tr><td class="var-name">RMSD</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(233,122,65);color:white;">17.29</td>
+<td style="background:rgb(232,117,65);color:white;">19.41</td>
+<td style="background:rgb(235,135,64);color:white;"><b>12.42</b></td>
+</tr>
+<tr><td class="var-name">Bias (mod − obs)</td>
+<td style="font-size:11px;color:#718096;">mmol m⁻³</td>
+<td style="background:rgb(234,129,64);color:white;">14.46</td>
+<td style="background:rgb(233,123,65);color:white;">16.68</td>
+<td style="background:rgb(244,178,62);color:black;"><b>-4.21</b></td>
+</tr>
+<tr><td class="var-name">NRMSD</td>
+<td style="font-size:11px;color:#718096;">%</td>
+<td style="background:rgb(145,198,71);color:black;">9.7</td>
+<td style="background:rgb(154,201,70);color:black;">11.0</td>
+<td style="background:rgb(125,191,74);color:black;"><b>7.0</b></td>
+</tr>
+<tr><td class="var-name">N</td>
+<td style="font-size:11px;color:#718096;">—</td>
+<td style="background:rgb(196,215,65);color:black;">9,871</td>
+<td style="background:rgb(198,215,65);color:black;">9,484</td>
+<td style="background:rgb(195,215,65);color:black;">9,880</td>
+</tr>
+<tr><td class="var-name">Index</td>
+<td style="font-size:11px;color:#718096;">R²×(1−NRMSD/100)</td>
+<td><b>0.46</b></td>
+<td>0.34</td>
+<td>0.29</td>
+</tr>
+</table> </div> </div>
+</div>
+<div class="section-title" id="insitu-data">
         In-situ Datasets
         <a href="https://doi.pangaea.de/10.1594/PANGAEA.785501" target="_blank">PANGAEA 785501</a>
         <a href="https://www.geotraces.org/" target="_blank">GEOTRACES</a>

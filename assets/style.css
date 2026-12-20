@@ -194,3 +194,7 @@ sub{font-size:.75em;line-height:0}
  .ph{break-after:avoid}
  .row:hover{background:none}
 }
+
+/* title as on OceanBGCIndicators */
+.mast h1{display:flex;align-items:center;gap:.26em;font-size:clamp(32px,4.6vw,54px);letter-spacing:-.035em;line-height:1.04;margin:0 0 18px}
+.mast h1 svg{width:.86em;height:.86em;flex:none}

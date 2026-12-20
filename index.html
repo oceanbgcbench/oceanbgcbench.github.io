@@ -27,6 +27,7 @@ sub{font-size:.75em;line-height:0}
 .top{padding-top:52px}
 .top h1{display:flex;align-items:center;gap:.22em;font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0 0 18px}
 .top h1 svg{width:.5em;height:.5em;flex:none}
+section.region{scroll-margin-top:100vh}   /* a link to a region opens the page at its top, title in view */
 .tabs{display:flex;align-items:baseline;gap:18px}
 .tabs a{text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}
 .tabs a:hover{border-bottom-color:var(--rule)}
@@ -34,9 +35,16 @@ sub{font-size:.75em;line-height:0}
 .tabs a:focus-visible,.tile:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sf{font-size:17px;line-height:1.4;color:var(--ink2);margin:10px 0 0}
 
-.ov{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
-.ovw{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
-.ovd{font-size:14px}
+.ov{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px 40px}
+.ovl{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+.ovw{margin:0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.ovw.tie{font-size:22px;line-height:1.36}
+.sb{list-style:none;display:flex;flex-wrap:wrap;gap:8px 30px;margin:0;padding:0}
+.sb li{display:flex;flex-direction:column}
+.sb b{font-size:30px;line-height:1.1;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sb .lead b{font-weight:700;color:var(--ink)}
+.sb span{margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.sb .tied b,.sb .tied span{color:#8f8f8f}
 
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 20px;margin-top:26px}
 .tile{display:block;padding:9px 0 0;border-top:3px solid var(--c);text-decoration:none}
@@ -109,8 +117,10 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
  .top{padding-top:26px}
  .sf{font-size:15px}
  .ov{margin-top:24px}
- .ovw{font-size:19px}
- .ovd{font-size:13px}
+ .ovw,.sb b{font-size:25px}
+ .ovw.tie{font-size:19px}
+ .sb{gap:8px 16px}
+ .sb span{font-size:9.5px;letter-spacing:.05em}
  .tiles{gap:16px 12px;margin-top:20px}
  .tn{font-size:10px;letter-spacing:.05em}
  .tw{font-size:13px}
@@ -150,7 +160,14 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 </header>
 <section class="region" id="global" style="--nm:3;--cw:64px" aria-label="Global ocean">
 <p class="sf">Score = model error ÷ observation error. 1 = at the observation error; lower is better.</p>
-<p class="ov"><span class="ovw">Best overall: BIORYS4</span> <span class="ovd">Rows won, of 31: FREEBIORYS2V4 6 · BIOMER4V2R1 4 · BIORYS4 14 · tied 6 · no model output 1</span></p>
+<div class="ov">
+<p class="ovw"><span class="ovl">Best overall</span>BIORYS4</p>
+<div class="sbw"><span class="ovl">Rows won, of 31</span><ul class="sb">
+<li class=lead><b>14</b><span>BIORYS4</span></li>
+<li><b>6</b><span>FREEBIORYS</span></li>
+<li><b>4</b><span>BIOMER4</span></li>
+<li class="tied"><b>6</b><span>tied</span></li></ul></div>
+</div>
 <nav class="tiles" aria-label="Families of observations">
 <a class="tile" href="#global-flotteur" style="--c:#00A087"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-flotteur"/></svg><span class="tn">BGC-Argo floats</span></span><span class="tw">Best: BIORYS4</span><span class="tr">7 rows</span></a>
 <a class="tile" href="#global-bouteille" style="--c:#3C5488"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-bouteille"/></svg><span class="tn">Ship bottles</span></span><span class="tw">Best: BIORYS4</span><span class="tr">8 rows</span></a>
@@ -173,7 +190,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.45</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.55</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.55</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.25</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.09</span><span class="c pl"><span class="vh">BIORYS4: </span>1.08</span></div>
 <p class="meta">BGC-Argo sensors <span class="dot">·</span> observation error: hypot(1D measurement rule, representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 63,278</span> <span class="dot">·</span> <span class="nw">2008–2024</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -186,7 +203,6 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.87</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>−0.66</span><span class="c pl"><span class="vh">BIORYS4: </span>−0.58</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>2.04</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.14</span><span class="c pl"><span class="vh">BIORYS4: </span>1.05</span></div>
 <p class="meta">BGC-Argo, CONTENT <span class="dot">·</span> observation error: hypot(reconstruction error (1D rule), representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 164,257</span> <span class="dot">·</span> <span class="nw">2008–2024</span></p>
-<p class="meta">Note: one float (WMO 2902209) carries 25-50 % of the squared score; wide interval, as in the paper sample</p>
 </div>
 </details>
 <details class="row">
@@ -198,7 +214,6 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.59</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.13</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.19</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>2.03</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.90</span><span class="c pl"><span class="vh">BIORYS4: </span>0.86</span></div>
 <p class="meta">BGC-Argo, CONTENT <span class="dot">·</span> observation error: hypot(reconstruction error (1D rule), representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 126,618</span> <span class="dot">·</span> <span class="nw">2008–2024</span></p>
-<p class="meta">Note: one float (WMO 2902209) carries 25-50 % of the squared score; wide interval, as in the paper sample</p>
 </div>
 </details>
 <details class="row">
@@ -246,7 +261,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.31</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.37</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.44</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.49</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.89</span><span class="c pl"><span class="vh">BIORYS4: </span>0.85</span></div>
 <p class="meta">BGC-Argo sensors <span class="dot">·</span> observation error: hypot(1D measurement rule, representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 165,164</span> <span class="dot">·</span> <span class="nw">2008–2024</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 </section>
@@ -310,7 +325,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.20</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.43</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.51</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>3.09</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.88</span><span class="c pl"><span class="vh">BIORYS4: </span>1.88</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 35,807</span> <span class="dot">·</span> <span class="nw">2008–2021</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -335,7 +350,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.13</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>−0.14</span><span class="c pl"><span class="vh">BIORYS4: </span>−0.11</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.93</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.84</span><span class="c pl"><span class="vh">BIORYS4: </span>1.91</span></div>
 <p class="meta">GEOTRACES IDP2025 <span class="dot">·</span> observation error: regional clim. spread, floor 0.1 dex <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 2,563</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2024)</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -345,7 +360,6 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.67</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.69</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 2,215</span> <span class="dot">·</span> <span class="nw">2010–2021</span></p>
 <p class="meta">BIORYS4: no output — no DOC in the archive</p>
-<p class="meta">Note: GLODAP cruise 4057 (2012, DOC near 1000 umol/kg) left out; with it the score is 14.4 for both models</p>
 </div>
 </details>
 </section>
@@ -387,7 +401,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.93</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.91</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">MAREDAT (Buitenhuis et al. 2010) <span class="dot">·</span> observation error: max(0.31 dex, cell spread) <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 277</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2024)</span></p>
 <p class="meta">BIORYS4: no output — microzooplankton not in the monthly archive (weekly files on Belenos only)</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between FREEBIORYS2V4 and BIOMER4V2R1: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -460,7 +474,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+3.03</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+3.81</span><span class="c pl"><span class="vh">BIORYS4: </span>+2.93</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>2.66</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>2.51</span><span class="c pl"><span class="vh">BIORYS4: </span>2.77</span></div>
 <p class="meta">GLOBESINK <span class="dot">·</span> observation error: 0.174 dex, 0.01 mg m-3 floor <span class="dot">·</span> resampled by GLOBESINK cell <span class="dot">·</span> <span class="nw">n = 460,427</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2022)</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between FREEBIORYS2V4 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -513,14 +527,22 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 </section>
 <section class="region" id="ibi" style="--nm:4;--cw:52px" aria-label="Iberia–Biscay–Ireland">
 <p class="sf">Score = model error ÷ observation error. 1 = at the observation error; lower is better.</p>
-<p class="ov"><span class="ovw">Best overall: IBI36RYS</span> <span class="ovd">Rows won, of 31: IBI36RYS 5 · FREEBIORYS2V4 2 · BIOMER4V2R1 4 · BIORYS4 3 · tied 15 · no model output 1 · too few observations 1</span></p>
+<div class="ov">
+<p class="ovw"><span class="ovl">Best overall</span>IBI36RYS</p>
+<div class="sbw"><span class="ovl">Rows won, of 31</span><ul class="sb">
+<li class=lead><b>5</b><span>IBI36RYS</span></li>
+<li><b>4</b><span>BIOMER4</span></li>
+<li><b>3</b><span>BIORYS4</span></li>
+<li><b>2</b><span>FREEBIORYS</span></li>
+<li class="tied"><b>15</b><span>tied</span></li></ul></div>
+</div>
 <nav class="tiles" aria-label="Families of observations">
 <a class="tile" href="#ibi-flotteur" style="--c:#00A087"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-flotteur"/></svg><span class="tn">BGC-Argo floats</span></span><span class="tw">Best: IBI36RYS</span><span class="tr">7 rows</span></a>
 <a class="tile" href="#ibi-bouteille" style="--c:#3C5488"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-bouteille"/></svg><span class="tn">Ship bottles</span></span><span class="tw">Best: IBI36RYS</span><span class="tr">8 rows</span></a>
-<a class="tile" href="#ibi-satellite" style="--c:#E64B35"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-satellite"/></svg><span class="tn">Satellites</span></span><span class="tw">Tie</span><span class="tr">3 rows</span></a>
-<a class="tile" href="#ibi-filet" style="--c:#8491B4"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-filet"/></svg><span class="tn">Plankton nets</span></span><span class="tw">Tie</span><span class="tr">2 rows</span></a>
+<a class="tile" href="#ibi-satellite" style="--c:#E64B35"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-satellite"/></svg><span class="tn">Satellites</span></span><span class="tw">Tie: all models</span><span class="tr">3 rows</span></a>
+<a class="tile" href="#ibi-filet" style="--c:#8491B4"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-filet"/></svg><span class="tn">Plankton nets</span></span><span class="tw">Tie: IBI36RYS, FREEBIORYS, BIOMER4</span><span class="tr">2 rows</span></a>
 <a class="tile" href="#ibi-piege" style="--c:#7E6148"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-piege"/></svg><span class="tn">Sediment traps</span></span><span class="tw">No model output</span><span class="tr">1 row</span></a>
-<a class="tile" href="#ibi-carte" style="--c:#E69F00"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-carte"/></svg><span class="tn">Gridded maps</span></span><span class="tw">Tie</span><span class="tr">10 rows</span></a>
+<a class="tile" href="#ibi-carte" style="--c:#E69F00"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-carte"/></svg><span class="tn">Gridded maps</span></span><span class="tw">Tie: BIOMER4, BIORYS4</span><span class="tr">10 rows</span></a>
 </nav>
 <p class="key"><span><i class="sw s1"></i>≤ 1: within the observation error</span><span><i class="sw s2"></i>1 to 2</span><span><i class="sw s3"></i>above 2</span><span><i class="mk"></i><b>bold</b>&nbsp;=&nbsp;best model</span><span><span class="eq">=</span>&nbsp;tie</span><span><span class="kna">—</span>&nbsp;not scored</span><span><i class="chev"></i>a row opens on its layers and details</span></p>
 <div class="tab many">
@@ -572,8 +594,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part, scored layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.70</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.92</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.78</span><span class="c pl"><span class="vh">BIORYS4: </span>0.63</span></div>
 <p class="meta">BGC-Argo sensors <span class="dot">·</span> observation error: hypot(1D measurement rule, representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 426</span></p>
 <p class="meta">Deep, to 1,000 m: too few observations in the region.</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 52 % of the squared score one resampling unit carries 50 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -586,7 +607,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>+0.12</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.25</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.04</span><span class="c pl"><span class="vh">BIORYS4: </span>−0.02</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.57</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.79</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.56</span><span class="c pl"><span class="vh">BIORYS4: </span>0.59</span></div>
 <p class="meta">BGC-Argo, CANYON-B <span class="dot">·</span> observation error: hypot(reconstruction error (1D rule), representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 5,640</span> <span class="dot">·</span> <span class="nw">2010–2024</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and BIOMER4V2R1: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -598,7 +619,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>+0.10</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.03</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.03</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.05</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.22</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.40</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.24</span><span class="c pl"><span class="vh">BIORYS4: </span>0.27</span></div>
 <p class="meta">BGC-Argo, CANYON-B <span class="dot">·</span> observation error: hypot(reconstruction error (1D rule), representativity) <span class="dot">·</span> resampled by float <span class="dot">·</span> <span class="nw">n = 4,363</span> <span class="dot">·</span> <span class="nw">2010–2024</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and BIOMER4V2R1: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -628,7 +649,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 372</span></p>
 <p class="meta">BIOMER4V2R1: no output — no salinity in the BGC archive (needed to bring DIC and alkalinity to S = 35 and to the observed water)</p>
 <p class="meta">Deep, to 1,000 m: too few observations in the region.</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -641,8 +662,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.84</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.15</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span></span><span class="c pl"><span class="vh">BIORYS4: </span>0.94</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 746</span> <span class="dot">·</span> <span class="nw">2008–2019</span></p>
 <p class="meta">BIOMER4V2R1: no output — no salinity in the BGC archive (needed to bring DIC and alkalinity to S = 35 and to the observed water)</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 67 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -655,8 +675,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>+0.27</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.22</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.22</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.12</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>1.14</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.44</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.10</span><span class="c pl"><span class="vh">BIORYS4: </span>1.01</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 1,158</span> <span class="dot">·</span> <span class="nw">2008–2019</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 56 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS, BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -669,7 +688,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>+0.31</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.21</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.31</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.24</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>1.09</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.44</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.02</span><span class="c pl"><span class="vh">BIORYS4: </span>1.01</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 1,173</span> <span class="dot">·</span> <span class="nw">2008–2019</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -681,7 +700,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>+0.29</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>+0.36</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.24</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.26</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.39</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.45</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.39</span><span class="c pl"><span class="vh">BIORYS4: </span>0.39</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 891</span> <span class="dot">·</span> <span class="nw">2008–2019</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -694,8 +713,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>−0.02</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−1.13</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>+0.15</span><span class="c pl"><span class="vh">BIORYS4: </span>+0.20</span></div>
 <div class="r part"><span class="nm">pattern part, all layers</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.90</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.56</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.88</span><span class="c pl"><span class="vh">BIORYS4: </span>0.89</span></div>
 <p class="meta">GLODAPv2.2023 bottles <span class="dot">·</span> observation error: hypot(measurement, representativity) <span class="dot">·</span> resampled by cruise <span class="dot">·</span> <span class="nw">n = 1,580</span> <span class="dot">·</span> <span class="nw">2008–2019</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 76 % of the squared score one resampling unit carries 51 % of the squared score one resampling unit carries 78 % of the squared score one resampling unit carries 67 % of the squared score one resampling unit carries 50 % of the squared score one resampling unit carries 53 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS, BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -728,8 +746,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>−0.95</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−2.11</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>−0.48</span><span class="c pl"><span class="vh">BIORYS4: </span>−0.66</span></div>
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>1.57</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>2.30</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.56</span><span class="c pl"><span class="vh">BIORYS4: </span>1.48</span></div>
 <p class="meta">NPP ensemble <span class="dot">·</span> observation error: ensemble spread <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 84,230</span> <span class="dot">·</span> <span class="nw">2010–2023</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 50 % of the squared score one resampling unit carries 58 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS, BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -739,7 +756,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.62</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.63</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.66</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">OC-CCI PFT <span class="dot">·</span> observation error: size-class RMSE (1D rule) <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 92,383</span> <span class="dot">·</span> <span class="nw">2010–2023</span></p>
 <p class="meta">BIORYS4: no output — no diatom chlorophyll in the archive</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and BIOMER4V2R1: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -749,7 +766,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.57</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.60</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.57</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">BICEP (ESA), monthly <span class="dot">·</span> observation error: 1D rule (7, pixel spread, vs Panaïotis) + deep background error <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 55,542</span> <span class="dot">·</span> <span class="nw">2010–2018</span></p>
 <p class="meta">BIORYS4: no output — no DOC in the archive</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and FREEBIORYS2V4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 </section>
@@ -762,7 +779,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>2.04</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>2.11</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>2.03</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">MAREDAT (Buitenhuis et al. 2010) <span class="dot">·</span> observation error: max(0.31 dex, cell spread) <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 40</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2024)</span></p>
 <p class="meta">BIORYS4: no output — microzooplankton not in the monthly archive (weekly files on Belenos only)</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and BIOMER4V2R1: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -772,7 +789,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>1.48</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>1.61</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>1.48</span><span class="c pl"><span class="vh">BIORYS4: </span></span></div>
 <p class="meta">net tows classed by depth against Zeu (COPEPOD, Liu) <span class="dot">·</span> observation error: max(0.31 dex, cell spread) <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 184</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2024)</span></p>
 <p class="meta">BIORYS4: no output — no mesozooplankton in the archive</p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
+<p class="meta">Tie between IBI36RYS and FREEBIORYS2V4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 </section>
@@ -844,8 +861,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">bias part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>−0.04</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>−0.51</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>−0.13</span><span class="c pl"><span class="vh">BIORYS4: </span>−0.25</span></div>
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>0.50</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>0.61</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span>0.45</span><span class="c pl"><span class="vh">BIORYS4: </span>0.45</span></div>
 <p class="meta">Edwards 2026 <span class="dot">·</span> observation error: posterior sigma <span class="dot">·</span> resampled by 10-degree block <span class="dot">·</span> <span class="nw">n = 100,453</span> <span class="dot">·</span> <span class="nw">climatology (model 2008–2024)</span></p>
-<p class="meta">Tie: the 90 % interval of the difference with the best score, on the same samples, includes 0.</p>
-<p class="meta">Note: one resampling unit carries 54 % of the squared score</p>
+<p class="meta">Tie between IBI36RYS, BIOMER4V2R1 and BIORYS4: on the same samples, the 90 % interval of the difference with the lowest score includes 0.</p>
 </div>
 </details>
 <details class="row">
@@ -865,7 +881,6 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 <div class="r part"><span class="nm">pattern part</span><span class="pr"></span><span class="c pl"><span class="vh">IBI36RYS: </span>3.23</span><span class="c pl"><span class="vh">FREEBIORYS2V4: </span>3.98</span><span class="c pl"><span class="vh">BIOMER4V2R1: </span></span><span class="c pl"><span class="vh">BIORYS4: </span>2.10</span></div>
 <p class="meta">MULTIOBS 015_008; model DIC and alkalinity in the observed water <span class="dot">·</span> observation error: mean product uncertainty of the region <span class="dot">·</span> resampled by RECCAP2 region <span class="dot">·</span> <span class="nw">n = 587</span> <span class="dot">·</span> <span class="nw">2010–2023</span></p>
 <p class="meta">BIOMER4V2R1: no output — no salinity in the BGC archive (needed to bring DIC and alkalinity to S = 35 and to the observed water)</p>
-<p class="meta">Note: fewer than 5 resampling units: no interval</p>
 </div>
 </details>
 <details class="row">
@@ -904,6 +919,7 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
     if (t && t.id !== k) t.scrollIntoView(); else if (h === k) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', go);
+  window.addEventListener('load', go);                         // after the browser's own jump to the anchor
   go();
 })();
 </script>

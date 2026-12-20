@@ -6,7 +6,134 @@
 <title>OceanBGCBench</title>
 <meta name="description" content="OceanBGCBench: ocean biogeochemistry models scored against six families of observations, as model error divided by observation error.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%273%27 width=%2712%27 height=%2712%27 fill=%27%23d3e4f2%27/%3E%3Crect x=%2717%27 y=%273%27 width=%2712%27 height=%2712%27 fill=%27%23e6e6e6%27/%3E%3Crect x=%273%27 y=%2717%27 width=%2712%27 height=%2712%27 fill=%27%23e6e6e6%27/%3E%3Crect x=%2717%27 y=%2717%27 width=%2712%27 height=%2712%27 fill=%27%23f9dcc8%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--ink:#191919;--ink2:#555;--mute:#b3b3b3;--rule:#cfcfcf;--hair:#e8e8e8;--s1:#d3e4f2;--s2:#ececec;--s3:#f9dcc8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 "Helvetica Neue",Arial,"Liberation Sans","Nimbus Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:948px;margin:0 auto;padding:0 24px}
+.sc{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0}
+.dot{color:var(--mute);margin:0 .25em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+sub{font-size:.75em;line-height:0}
+[hidden]{display:none!important}
+.nw{white-space:nowrap}
+.pic{flex:none;width:15px;height:15px;color:var(--c)}
+.pic.lg{width:20px;height:20px}
+.banner{position:sticky;top:0;z-index:9;height:29px;line-height:27px;background:#fff;border-bottom:2px solid #D55E00;color:#a54800;font-size:11.5px;letter-spacing:.06em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.banner b{text-transform:uppercase;letter-spacing:.12em}
+
+.top{padding-top:52px}
+.top h1{display:flex;align-items:center;gap:.22em;font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0 0 18px}
+.top h1 svg{width:.5em;height:.5em;flex:none}
+.tabs{display:flex;align-items:baseline;gap:18px}
+.tabs a{text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}
+.tabs a:hover{border-bottom-color:var(--rule)}
+.tabs a[aria-current]{border-bottom-color:var(--ink)}
+.tabs a:focus-visible,.tile:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sf{font-size:17px;line-height:1.4;color:var(--ink2);margin:10px 0 0}
+
+.ov{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
+.ovw{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.ovd{font-size:14px}
+
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 20px;margin-top:26px}
+.tile{display:block;padding:9px 0 0;border-top:3px solid var(--c);text-decoration:none}
+.tile:hover .tn{text-decoration:underline;text-underline-offset:2px}
+.th{display:flex;align-items:center;gap:7px;min-height:28px}
+.tn{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}
+.tw{display:block;margin-top:7px;font-size:14px;line-height:1.25}
+.tr{display:block;margin-top:1px;font-size:12px;color:var(--ink2)}
+
+.key{display:flex;flex-wrap:wrap;gap:5px 18px;margin:38px 0 0;padding-top:12px;border-top:1px solid var(--ink);font-size:12px}
+.key>span{display:inline-flex;align-items:center;white-space:nowrap}
+.sw{display:inline-block;width:20px;height:12px;margin-right:6px}
+.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}.sw.s3{background:var(--s3)}
+.mk{display:inline-block;flex:none;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-right:5px}
+.eq{margin-right:3px}
+.kna{color:var(--mute)}
+.chev{display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);margin:0 8px 0 0}
+
+.tab{--cols:minmax(0,1.15fr) minmax(0,.85fr) repeat(var(--nm),92px);margin-top:6px}
+.tab.many{--cols:minmax(0,1.15fr) minmax(0,.85fr) repeat(var(--nm),84px)}
+.r{display:grid;grid-template-columns:var(--cols);column-gap:3px;align-items:center}
+.head{position:sticky;top:0;z-index:5;background:#fff;padding:14px 0 6px;border-bottom:1px solid var(--ink);align-items:end}
+.test .head{top:29px}
+.mh{text-align:center;font-size:10.5px;line-height:1.15;font-weight:700;letter-spacing:.05em}
+.fam{scroll-margin-top:48px}
+.fh{display:flex;align-items:center;gap:9px;margin:30px 0 0;padding:0 0 8px;border-bottom:2px solid var(--c);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.row{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;padding:3px 0;min-height:36px}
+summary::-webkit-details-marker{display:none}
+summary:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nm{padding-left:18px;position:relative;font-size:14px;line-height:1.3}
+summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:6px;margin-top:-4px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg)}
+.row[open] summary .nm::before{transform:rotate(45deg);margin-top:-5px}
+.pr{font-size:12.5px;color:var(--ink2);padding-right:14px;line-height:1.3}
+.c{display:flex;align-items:center;justify-content:center;height:30px;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c.s1{background:var(--s1)}.c.s2{background:var(--s2)}.c.s3{background:var(--s3)}
+.c.best{font-weight:700}
+.c.na{color:var(--mute)}
+.more{padding:0 0 12px}
+.sub{margin-top:3px}
+.sub .nm,.part .nm{padding-left:34px;font-size:13px}
+.sub .c{height:26px;font-size:13px}
+.part{margin-top:3px}
+.more>.part:first-child,.sub+.part{margin-top:9px}
+.part .nm,.part .c{color:var(--ink2)}
+.part .c{height:20px;font-size:12.5px}
+.meta{margin:9px 0 0;padding-left:34px;font-size:12.5px;line-height:1.45;color:var(--ink2);max-width:50em}
+.meta+.meta{margin-top:3px}
+.foot{margin:52px 0 44px;padding-top:12px;border-top:1px solid var(--ink);font-size:12px;color:var(--ink2)}
+.foot p{margin:0}
+
+@media (max-width:760px){
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .tab,.tab.many{--cols:minmax(0,1fr) repeat(var(--nm),var(--cw))}
+ .r{column-gap:2px}
+ .head span:nth-child(2){display:none}
+ .nm{grid-column:1;grid-row:1}
+ .pr{grid-column:1;grid-row:2;padding:1px 8px 0 18px;font-size:11.5px}
+ .sub .pr{padding-left:26px}
+ .part .pr{display:none}
+ .c{grid-row:1/span 2}
+ summary{padding:5px 0}
+ .sub{margin-top:5px}
+ .sub .nm,.part .nm{padding-left:26px}
+ .meta{padding-left:26px}
+}
+@media (max-width:520px){
+ body{font-size:13.5px}
+ .wrap{padding:0 14px}
+ .top{padding-top:26px}
+ .sf{font-size:15px}
+ .ov{margin-top:24px}
+ .ovw{font-size:19px}
+ .ovd{font-size:13px}
+ .tiles{gap:16px 12px;margin-top:20px}
+ .tn{font-size:10px;letter-spacing:.05em}
+ .tw{font-size:13px}
+ .key{margin-top:28px;gap:4px 14px;font-size:11.5px}
+ .mh{font-size:9.5px;letter-spacing:0}
+ .nm{font-size:13.5px}
+ .c{font-size:13px}
+ .tab.many .c{font-size:12.5px}
+ .tab.many .mk{margin-right:3px}
+ .tab.many .eq{margin-right:2px}
+ .fh{margin-top:24px}
+ .banner span{display:none}
+}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{max-width:none;padding:0}
+ .banner,.head{position:static}
+ .tabs{display:none}
+ .top{padding-top:0}
+ .row,.tile{break-inside:avoid}
+ .fh{break-after:avoid}
+}
+</style>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18,7 +145,7 @@
 <symbol id="p-carte" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="4.2" height="4.2" opacity=".45"/><rect x="5.9" y="1" width="4.2" height="4.2" opacity=".8"/><rect x="10.8" y="1" width="4.2" height="4.2"/><rect x="1" y="5.9" width="4.2" height="4.2" opacity=".7"/><rect x="5.9" y="5.9" width="4.2" height="4.2"/><rect x="10.8" y="5.9" width="4.2" height="4.2" opacity=".55"/><rect x="1" y="10.8" width="4.2" height="4.2"/><rect x="5.9" y="10.8" width="4.2" height="4.2" opacity=".6"/><rect x="10.8" y="10.8" width="4.2" height="4.2" opacity=".35"/></symbol>
 </defs></svg>
 <div class="wrap">
-<header class="top"><h1><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="#0b5d73" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="9.2"/><path d="M6.2 13.6V10.4M10 13.6V6.4M13.8 13.6V8.6"/></svg>OceanBGCBench</h1>
+<header class="top"><h1><svg viewBox="0 0 20 20" width="27" height="27" aria-hidden="true" fill="none" stroke="#0b5d73" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="9.2"/><path d="M6.2 13.6V10.4M10 13.6V6.4M13.8 13.6V8.6"/></svg>OceanBGCBench</h1>
 <span class="sc">Global ocean</span>
 </header>
 <section class="region" id="global" style="--nm:3;--cw:64px" aria-label="Global ocean">

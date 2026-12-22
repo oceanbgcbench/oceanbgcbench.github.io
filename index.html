@@ -35,16 +35,18 @@ section.region{scroll-margin-top:100vh}   /* a link to a region opens the page a
 .tabs a:focus-visible,.tile:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sf{font-size:17px;line-height:1.4;color:var(--ink2);margin:10px 0 0}
 
-.ov{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px 40px}
-.ovl{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
-.ovw{margin:0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-.ovw.tie{font-size:22px;line-height:1.36}
-.sb{list-style:none;display:flex;flex-wrap:wrap;gap:8px 30px;margin:0;padding:0}
-.sb li{display:flex;flex-direction:column}
-.sb b{font-size:30px;line-height:1.1;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
-.sb .lead b{font-weight:700;color:var(--ink)}
-.sb span{margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
-.sb .tied b,.sb .tied span{color:#8f8f8f}
+.ov{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--ink)}
+.ovl{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0}
+.rk{border-collapse:collapse;width:100%;max-width:620px;font-variant-numeric:tabular-nums}
+.rk thead th{font-size:10.5px;line-height:1.2;font-weight:400;color:var(--ink2);text-align:right;padding:0 0 4px;vertical-align:bottom}
+.rk tbody th{font-size:17px;font-weight:400;text-align:left;letter-spacing:-.01em}
+.rk tbody td{font-size:16px;text-align:right;color:var(--ink2);width:104px}
+.rk tbody th,.rk tbody td{padding:5px 0;border-top:1px solid var(--hair)}
+.rk tbody .ps{width:42px;text-align:left;font-size:20px;color:var(--ink)}
+.rk .lead th,.rk .lead td{font-weight:700;color:var(--ink)}
+.rk .lead th{font-size:24px;letter-spacing:-.02em}
+.rk .lead .ps{font-size:28px}
+.rkn{margin:6px 0 0;font-size:12px;color:var(--ink2)}
 
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 20px;margin-top:26px}
 .tile{display:block;padding:9px 0 0;border-top:3px solid var(--c);text-decoration:none}
@@ -120,10 +122,10 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
  .top{padding-top:26px}
  .sf{font-size:15px}
  .ov{margin-top:24px}
- .ovw,.sb b{font-size:25px}
- .ovw.tie{font-size:19px}
- .sb{gap:8px 16px}
- .sb span{font-size:9.5px;letter-spacing:.05em}
+ .rk tbody th{font-size:15px}
+ .rk .lead th{font-size:20px}
+ .rk tbody td{width:76px;font-size:15px}
+ .rk tbody .ps{width:30px}
  .tiles{gap:16px 12px;margin-top:20px}
  .tn{font-size:10px;letter-spacing:.05em}
  .tw{font-size:13px}
@@ -165,17 +167,14 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 </header>
 <section class="region" id="global" style="--nm:6;--cw:44px" aria-label="Global ocean">
 <p class="sf">Score = model error ÷ observation error. 1 = at the observation error; lower is better.</p>
-<div class="ov">
-<p class="ovw"><span class="ovl">Best overall</span>BIORYS4</p>
-<div class="sbw"><span class="ovl">Rows won, of 31</span><ul class="sb">
-<li class=lead><b>14</b><span>BIORYS4</span></li>
-<li><b>9</b><span>Optimised ensemble</span></li>
-<li><b>2</b><span>BIOMER4</span></li>
-<li><b>0</b><span>FREEBIORYS</span></li>
-<li><b>0</b><span>PISCES5_<wbr>ORCA2</span></li>
-<li><b>0</b><span>PISCES5_<wbr>ORCA2_<wbr>optimised</span></li>
-<li class="tied"><b>6</b><span>tied</span></li></ul></div>
-</div>
+<div class="ov"><span class="ovl">Ranking</span><table class="rk"><thead><tr><th></th><th></th><th>rows won,<br>of 31</th><th>average gap<br>to the best</th></tr></thead><tbody>
+<tr class=lead><td class="ps">1</td><th scope="row">BIORYS4</th><td>14</td><td>+7 %</td></tr>
+<tr><td class="ps">2</td><th scope="row">Optimised ensemble</th><td>9</td><td>+26 %</td></tr>
+<tr><td class="ps">3</td><th scope="row">BIOMER4</th><td>2</td><td>+19 %</td></tr>
+<tr><td class="ps">4</td><th scope="row">PISCES5_<wbr>ORCA2_<wbr>optimised</th><td>0</td><td>+39 %</td></tr>
+<tr><td class="ps">5</td><th scope="row">FREEBIORYS</th><td>0</td><td>+49 %</td></tr>
+<tr><td class="ps">6</td><th scope="row">PISCES5_<wbr>ORCA2</th><td>0</td><td>+57 %</td></tr>
+</tbody></table><p class="rkn">6 rows are ties.</p></div>
 <nav class="tiles" aria-label="Families of observations">
 <a class="tile" href="#global-flotteur" style="--c:#00A087"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-flotteur"/></svg><span class="tn">BGC-Argo floats</span></span><span class="tw">Best: BIORYS4</span><span class="tr">7 rows</span></a>
 <a class="tile" href="#global-bouteille" style="--c:#3C5488"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-bouteille"/></svg><span class="tn">Ship bottles</span></span><span class="tw">Best: BIORYS4</span><span class="tr">8 rows</span></a>
@@ -538,15 +537,12 @@ summary .nm::before{content:"";position:absolute;left:2px;top:.65em;width:6px;he
 </section>
 <section class="region" id="ibi" style="--nm:4;--cw:52px" aria-label="Iberia–Biscay–Ireland">
 <p class="sf">Score = model error ÷ observation error. 1 = at the observation error; lower is better.</p>
-<div class="ov">
-<p class="ovw tie"><span class="ovl">Best overall</span>Tie: IBI36RYS, BIOMER4</p>
-<div class="sbw"><span class="ovl">Rows won, of 31</span><ul class="sb">
-<li><b>5</b><span>IBI36RYS</span></li>
-<li><b>5</b><span>BIOMER4</span></li>
-<li><b>3</b><span>BIORYS4</span></li>
-<li><b>2</b><span>FREEBIORYS</span></li>
-<li class="tied"><b>14</b><span>tied</span></li></ul></div>
-</div>
+<div class="ov"><span class="ovl">Ranking</span><table class="rk"><thead><tr><th></th><th></th><th>rows won,<br>of 31</th><th>average gap<br>to the best</th></tr></thead><tbody>
+<tr class=lead><td class="ps">1</td><th scope="row">BIOMER4</th><td>5</td><td>+11 %</td></tr>
+<tr class=lead><td class="ps">1</td><th scope="row">IBI36RYS</th><td>5</td><td>+12 %</td></tr>
+<tr><td class="ps">3</td><th scope="row">BIORYS4</th><td>3</td><td>+8 %</td></tr>
+<tr><td class="ps">4</td><th scope="row">FREEBIORYS</th><td>2</td><td>+59 %</td></tr>
+</tbody></table><p class="rkn">14 rows are ties.</p></div>
 <nav class="tiles" aria-label="Families of observations">
 <a class="tile" href="#ibi-flotteur" style="--c:#00A087"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-flotteur"/></svg><span class="tn">BGC-Argo floats</span></span><span class="tw">Best: IBI36RYS</span><span class="tr">7 rows</span></a>
 <a class="tile" href="#ibi-bouteille" style="--c:#3C5488"><span class="th"><svg class="pic lg" viewBox="0 0 16 16" aria-hidden="true"><use href="#p-bouteille"/></svg><span class="tn">Ship bottles</span></span><span class="tw">Tie: IBI36RYS, BIOMER4</span><span class="tr">8 rows</span></a>
